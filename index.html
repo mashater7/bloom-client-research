@@ -1,0 +1,1343 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#332443">
+  <meta name="description" content="Исследование клиентов Bloom: конкретные задачи, сомнения, доказательства и сравнение структуры лендинга.">
+  <title>Bloom — клиенты и структура сайта</title>
+  <style>
+/* Hallmark · modern-minimal · Workbench · Bloom research
+   Structure: persistent scenario rail + evidence-led reading surface.
+   Pre-emit critique: P5 H5 E4 S5 R5 V4. */
+:root{
+ 
+ --paper:#faf6ed;
+ --surface:#fffdf8;
+ --ink:#332443;
+ --muted:#746a7d;
+ --rule:#e0d9e4;
+ --subtle:#f1ecf4;
+ 
+ --lilac:#e4dcf6;
+ --pink:#f5cdd7;
+ --peach:#f7dfcc;
+ --lime:#e2edc8;
+ --accent:#68468c;
+ --accent-ink:#fffdf8;
+ 
+ --green:#2c6551;
+ --green-paper:#e7eee6;
+ --amber:#83562f;
+ --amber-paper:#f7eadb;
+ --red:#a24a4a;
+ 
+ --font:"Segoe UI",ui-sans-serif,system-ui,sans-serif;
+ --radius-sm:12px;
+ --radius:22px;
+ --radius-lg:32px;
+ 
+ --space-xs:8px;
+ --space-sm:12px;
+ --space-md:16px;
+ --space-lg:24px;
+ --space-xl:40px;
+ --space-2xl:64px;
+ 
+ --ease:cubic-bezier(.16,1,.3,1);
+ --speed:180ms;
+ --shadow:0 18px 70px #33244315;
+ --shadow-tab:0 1px 4px #3324430c;
+ --rule-on-ink:#ffffff25;
+ --border-on-ink:#ffffff30;
+ --hover-on-ink:#ffffff15;
+ --hover-tab:#ffffff66;
+ --backdrop:#241b33a8;
+ 
+}
+
+*{
+ box-sizing:border-box}
+html,body{
+ margin:0;
+ min-width:0;
+ overflow-x:clip}
+html{
+ scroll-behavior:smooth}
+body{
+ background:var(--paper);
+ color:var(--ink);
+ font:16px/1.55 var(--font);
+ -webkit-font-smoothing:antialiased}
+button,a{
+ -webkit-tap-highlight-color:transparent}
+button{
+ font:inherit;
+ color:inherit;
+ cursor:pointer}
+a{
+ color:var(--accent);
+ text-underline-offset:4px}
+button{
+ border:0}
+button:focus-visible,a:focus-visible,[tabindex]:focus-visible{
+ outline:3px solid var(--accent);
+ outline-offset:4px}
+button:disabled{
+ opacity:.55;
+ cursor:not-allowed;
+ background:var(--subtle)}
+button:active{
+ transform:translateY(1px)}
+h1,h2,h3,h4,p{
+ margin:0}
+h1,h2,h3,h4{
+ line-height:1.15;
+ letter-spacing:-.025em;
+ font-style:normal;
+ overflow-wrap:anywhere;
+ min-width:0}
+h1{
+ font-size:clamp(31px,3.1vw,46px);
+ font-weight:650;
+ max-width:900px}
+h2{
+ font-size:25px;
+ font-weight:650}
+h3{
+ font-size:20px;
+ font-weight:650}
+p{
+ overflow-wrap:break-word}
+ul{
+ margin:0;
+ padding-left:20px}
+li+li{
+ margin-top:8px}
+svg{
+ display:block;
+ flex:none}
+button svg{
+ pointer-events:none}
+.skip-link{
+ position:fixed;
+ top:8px;
+ left:8px;
+ z-index:100;
+ transform:translateY(-150%);
+ padding:12px 20px;
+ background:var(--ink);
+ color:var(--surface);
+ border-radius:12px}
+.skip-link:focus{
+ transform:none}
+
+.topbar{
+ height:86px;
+ display:flex;
+ align-items:center;
+ gap:32px;
+ padding:0 40px;
+ border-bottom:1px solid var(--rule);
+ background:var(--paper)}
+.wordmark{
+ font-size:34px;
+ font-weight:750;
+ letter-spacing:-.065em;
+ color:var(--ink);
+ text-decoration:none;
+ display:flex;
+ gap:13px;
+ align-items:center;
+ line-height:1}
+.wordmark span{
+ font-size:31px;
+ line-height:1;
+ color:var(--accent);
+ display:inline-block;
+ transform:rotate(12deg)}
+.topbar-description{
+ font-size:15px;
+ color:var(--muted)}
+.plain-button{
+ background:transparent;
+ padding:10px 0;
+ min-height:44px;
+ font-size:13px;
+ color:var(--muted);
+ white-space:nowrap}
+.method-button{
+ margin-left:auto;
+ display:flex;
+ gap:12px;
+ align-items:center}
+.workspace{
+ display:grid;
+ grid-template-columns:258px minmax(0,1fr);
+ max-width:1720px;
+ margin:auto}
+.sidebar{
+ padding:32px 20px 40px 24px;
+ align-self:start;
+ position:sticky;
+ top:0;
+ min-width:0}
+.sidebar-heading{
+ font-size:11px;
+ font-weight:700;
+ letter-spacing:.06em;
+ display:flex;
+ align-items:center;
+ gap:12px;
+ padding:0 10px 20px;
+ color:var(--muted);
+ text-transform:none}
+.quiet-count{
+ color:var(--accent);
+ font-size:12px}
+.persona-nav{
+ display:grid;
+ gap:7px}
+.persona-button{
+ width:100%;
+ text-align:left;
+ display:grid;
+ grid-template-columns:33px minmax(0,1fr);
+ gap:12px;
+ align-items:center;
+ padding:17px 13px;
+ background:transparent;
+ border-radius:18px;
+ min-height:80px;
+ transition:background-color var(--speed) var(--ease),color var(--speed) var(--ease)}
+.persona-button .letter{
+ display:grid;
+ place-items:center;
+ width:31px;
+ height:37px;
+ border-radius:50%;
+ font-size:17px;
+ font-weight:650;
+ background:var(--surface)}
+.persona-button .label{
+ font-size:14px;
+ font-weight:600;
+ line-height:1.35}
+.persona-button .sub{
+ display:block;
+ font-size:11px;
+ color:var(--muted);
+ font-weight:400;
+ margin-top:4px}
+.persona-button[aria-current="true"]{
+ background:var(--ink);
+ color:var(--surface)}
+.persona-button[aria-current="true"] .letter{
+ background:var(--lilac);
+ color:var(--ink)}
+.persona-button[aria-current="true"] .sub{
+ color:var(--lilac)}
+.sidebar-note{
+ padding:28px 11px 12px;
+ margin-top:18px}
+.sidebar-note p{
+ font-size:12px;
+ color:var(--muted);
+ line-height:1.65}
+.small-flower{
+ display:inline-block;
+ color:var(--accent);
+ font-size:32px;
+ margin-bottom:12px}
+.sidebar-source{
+ background:transparent;
+ color:var(--accent);
+ font-size:11px;
+ min-height:44px;
+ text-align:left;
+ padding:10px 11px}
+.sidebar-source:hover{
+ text-decoration:underline}
+main{
+ min-width:0;
+ padding:0 40px 0 26px;
+ border-left:1px solid var(--rule)}
+.viewbar{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:16px;
+ padding:24px 0 28px}
+.tabs{
+ display:flex;
+ align-items:center;
+ gap:4px;
+ padding:4px;
+ background:var(--subtle);
+ border-radius:50px}
+.tabs button{
+ font-size:13px;
+ font-weight:600;
+ padding:12px 18px;
+ background:transparent;
+ border-radius:50px;
+ min-height:44px;
+ white-space:nowrap}
+.tabs button[aria-selected="true"]{
+ background:var(--surface);
+ box-shadow:var(--shadow-tab)}
+.icon-button{
+ width:44px;
+ height:44px;
+ display:grid;
+ place-items:center;
+ border-radius:50%;
+ background:transparent;
+ flex:none;
+ font-size:28px;
+ line-height:1}
+.icon-button:hover{
+ background:var(--subtle)}
+
+.profile-top{
+ padding:8px 0 32px}
+.section-kind{
+ display:flex;
+ align-items:center;
+ gap:12px;
+ margin-bottom:14px;
+ font-size:12px;
+ color:var(--muted)}
+.section-kind .scenario-letter{
+ display:inline-grid;
+ width:30px;
+ height:30px;
+ place-items:center;
+ background:var(--lilac);
+ color:var(--ink);
+ border-radius:50%;
+ font-weight:650}
+.profile-intro{
+ max-width:840px;
+ margin-top:19px;
+ color:var(--muted);
+ font-size:18px;
+ line-height:1.65}
+.identity-line{
+ display:flex;
+ flex-wrap:wrap;
+ gap:8px 20px;
+ font-size:12px;
+ color:var(--muted);
+ margin-top:20px}
+.identity-line strong{
+ font-weight:600;
+ color:var(--ink)}
+.conditional-note{
+ margin-top:20px;
+ padding:12px 18px;
+ background:var(--amber-paper);
+ border-radius:14px;
+ color:var(--amber);
+ font-size:13px;
+ max-width:850px}
+.profile-context{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:32px;
+ border-top:1px solid var(--rule);
+ border-bottom:1px solid var(--rule);
+ padding:26px 0;
+ margin-bottom:36px}
+.context-title{
+ font-size:11px;
+ letter-spacing:.04em;
+ text-transform:none;
+ color:var(--muted);
+ font-weight:650;
+ margin-bottom:9px}
+.context-copy{
+ font-size:15px;
+ line-height:1.6}
+.criteria{
+ margin-bottom:40px}
+.criteria-title{
+ font-size:15px;
+ font-weight:650;
+ margin-bottom:13px}
+.criteria-list{
+ display:flex;
+ flex-wrap:wrap;
+ gap:8px}
+.criteria-list span{
+ font-size:12px;
+ line-height:1.45;
+ padding:9px 14px;
+ background:var(--surface);
+ border:1px solid var(--rule);
+ border-radius:30px}
+.section-title-row{
+ display:flex;
+ align-items:baseline;
+ justify-content:space-between;
+ gap:24px;
+ margin-bottom:20px}
+.section-title-row p{
+ font-size:12px;
+ color:var(--muted)}
+.pain-workbench{
+ display:grid;
+ grid-template-columns:290px minmax(0,1fr);
+ gap:26px;
+ align-items:start}
+.pain-list{
+ display:grid;
+ gap:10px}
+.pain-button{
+ background:transparent;
+ border:1px solid var(--rule);
+ border-radius:18px;
+ display:flex;
+ align-items:flex-start;
+ gap:14px;
+ padding:20px;
+ text-align:left;
+ min-height:99px;
+ transition:background-color var(--speed) var(--ease),border-color var(--speed) var(--ease)}
+.pain-number{
+ font-size:11px;
+ color:var(--muted);
+ padding-top:3px;
+ min-width:17px}
+.pain-button .pain-title{
+ font-size:14px;
+ font-weight:600;
+ line-height:1.45}
+.pain-button[aria-selected="true"]{
+ background:var(--lilac);
+ border-color:var(--lilac)}
+.pain-button[aria-selected="true"] .pain-number{
+ color:var(--accent)}
+.pain-detail{
+ background:var(--surface);
+ padding:32px;
+ border-radius:var(--radius-lg);
+ min-width:0}
+.detail-label{
+ font-size:11px;
+ color:var(--muted);
+ font-weight:650;
+ letter-spacing:.04em;
+ text-transform:none;
+ margin-bottom:12px}
+.pain-detail h3{
+ font-size:23px;
+ line-height:1.25;
+ margin-bottom:16px}
+.pain-detail .explanation{
+ font-size:15px;
+ line-height:1.7;
+ color:var(--muted)}
+.objection{
+ margin-top:24px;
+ padding:19px 0;
+ border-top:1px solid var(--rule);
+ border-bottom:1px solid var(--rule)}
+.objection p{
+ font-size:18px;
+ font-weight:500;
+ line-height:1.55}
+.answer-block{
+ margin-top:28px}
+.answer-block h4{
+ font-size:17px;
+ margin-bottom:12px}
+.answer-block p,.answer-block li{
+ font-size:15px;
+ line-height:1.7}
+.copy-sample{
+ padding:22px 24px;
+ background:var(--paper);
+ border-radius:18px;
+ margin-top:24px}
+.copy-sample .sample-label{
+ font-size:11px;
+ color:var(--muted);
+ margin-bottom:9px}
+.copy-sample p{
+ font-size:17px;
+ line-height:1.6}
+.proof-block{
+ margin-top:25px}
+.proof-block p{
+ font-size:14px;
+ line-height:1.65}
+.evidence-row{
+ display:flex;
+ gap:8px;
+ flex-wrap:wrap;
+ margin-top:23px}
+.evidence-button{
+ display:inline-flex;
+ align-items:center;
+ gap:7px;
+ min-height:44px;
+ padding:7px 11px;
+ border-radius:24px;
+ border:1px solid var(--rule);
+ background:transparent;
+ font-size:11px;
+ color:var(--muted)}
+.evidence-button .source-dot{
+ height:5px;
+ width:5px;
+ border-radius:50%;
+ background:var(--accent)}
+.evidence-button.buyer .source-dot{
+ background:var(--green)}
+.evidence-button.competitor .source-dot{
+ background:var(--amber)}
+.link-button{
+ display:inline-flex;
+ gap:10px;
+ align-items:center;
+ margin-top:22px;
+ color:var(--accent);
+ font-size:13px;
+ font-weight:600;
+ background:transparent;
+ min-height:44px;
+ padding:10px 0}
+.research-limits{
+ margin-top:32px;
+ padding:20px 0;
+ border-top:1px solid var(--rule);
+ color:var(--muted);
+ font-size:12px}
+.research-limits summary{
+ cursor:pointer;
+ font-weight:600;
+ min-height:44px;
+ display:flex;
+ align-items:center;
+ gap:10px}
+.research-limits summary::before{
+ content:'+';
+ font-size:20px}
+.research-limits[open] summary::before{
+ content:'−'}
+.research-limits ul{
+ margin-top:10px;
+ padding-left:18px}
+.research-limits li{
+ line-height:1.6}
+
+.structure-intro{
+ padding:8px 0 26px}
+.structure-intro p{
+ font-size:16px;
+ line-height:1.65;
+ color:var(--muted);
+ max-width:850px;
+ margin-top:16px}
+.scenario-caption{
+ display:inline-flex;
+ align-items:center;
+ gap:10px;
+ margin-top:19px;
+ font-size:12px;
+ background:var(--lilac);
+ padding:8px 14px;
+ border-radius:30px}
+.scenario-caption strong{
+ font-weight:650}
+.comparison-detail{
+ padding:26px 28px;
+ background:var(--ink);
+ border-radius:24px;
+ color:var(--surface);
+ margin-bottom:30px}
+.comparison-detail .detail-label{
+ color:var(--lilac);
+ margin-bottom:9px}
+.comparison-detail h2{
+ font-size:23px;
+ margin-bottom:14px;
+ color:var(--surface)}
+.comparison-detail .why{
+ font-size:15px;
+ line-height:1.65;
+ color:var(--lilac);
+ max-width:900px}
+.comparison-detail .detail-columns{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:28px;
+ margin-top:22px}
+.comparison-detail h4{
+ font-size:12px;
+ letter-spacing:0;
+ margin-bottom:9px;
+ color:var(--pink);
+ font-weight:600}
+.comparison-detail .detail-columns p{
+ font-size:14px;
+ line-height:1.65;
+ color:var(--surface)}
+.comparison-detail .copy-sample-structure{
+ margin-top:20px;
+ padding-top:19px;
+ border-top:1px solid var(--rule-on-ink)}
+.comparison-detail .sample{
+ margin-top:0;
+ font-size:15px;
+ line-height:1.65}
+.comparison-detail .evidence-button{
+ color:var(--lilac);
+ border-color:var(--border-on-ink)}
+.comparison-detail .evidence-button .source-dot{
+ background:var(--pink)}
+.comparison-topline{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:20px;
+ margin-bottom:20px}
+.legend{
+ display:flex;
+ gap:14px;
+ font-size:11px;
+ color:var(--muted);
+ align-items:center}
+.legend-mark{
+ display:inline-flex;
+ gap:6px;
+ align-items:center}
+.legend-mark i{
+ width:9px;
+ height:9px;
+ background:var(--lilac);
+ border-radius:2px}
+.legend-mark.moved i{
+ background:var(--peach)}
+.legend-mark.added i{
+ background:var(--lime)}
+.filter-button{
+ min-height:40px;
+ background:transparent;
+ padding:8px 12px;
+ border:1px solid var(--rule);
+ border-radius:20px;
+ font-size:11px;
+ white-space:nowrap}
+.filter-button[aria-pressed="true"]{
+ background:var(--ink);
+ color:var(--surface);
+ border-color:var(--ink)}
+.comparison-grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:24px}
+.column-title{
+ display:flex;
+ align-items:baseline;
+ gap:12px;
+ padding:0 0 16px;
+ border-bottom:1px solid var(--rule);
+ margin-bottom:12px}
+.column-title h3{
+ font-size:17px;
+ letter-spacing:-.01em}
+.column-title span{
+ color:var(--muted);
+ font-size:12px}
+.block-list{
+ display:grid;
+ gap:8px}
+.block-button{
+ width:100%;
+ padding:15px 17px;
+ background:var(--surface);
+ border:1px solid var(--rule);
+ border-radius:14px;
+ display:grid;
+ grid-template-columns:25px minmax(0,1fr) 15px;
+ gap:10px;
+ text-align:left;
+ align-items:start;
+ transition:background-color var(--speed) var(--ease),border-color var(--speed) var(--ease);
+ min-height:72px}
+.block-order{
+ font-size:11px;
+ color:var(--muted);
+ padding-top:3px}
+.block-title{
+ font-size:13px;
+ font-weight:600;
+ line-height:1.4;
+ display:block}
+.block-description{
+ font-size:11px;
+ color:var(--muted);
+ line-height:1.5;
+ margin-top:5px;
+ display:block}
+.block-arrow{
+ font-size:16px;
+ color:var(--muted)}
+.block-button.is-relevant{
+ background:var(--subtle)}
+.block-button.is-selected{
+ border-color:var(--accent);
+ box-shadow:inset 0 0 0 1px var(--accent);
+ background:var(--lilac)}
+.block-button.is-related{
+ border-color:var(--accent);
+ background:var(--lilac)}
+.action-tag{
+ font-size:10px;
+ color:var(--accent);
+ display:inline-block;
+ margin-top:6px;
+ font-weight:650}
+.source-header{
+ padding:10px 0 25px}
+.source-header p{
+ color:var(--muted);
+ font-size:16px;
+ line-height:1.7;
+ max-width:830px;
+ margin-top:18px}
+.source-filter{
+ display:flex;
+ flex-wrap:wrap;
+ gap:8px;
+ margin:0 0 26px}
+.source-card{
+ display:grid;
+ grid-template-columns:125px minmax(0,1fr) 44px;
+ gap:24px;
+ padding:25px 0;
+ border-top:1px solid var(--rule);
+ align-items:start}
+.source-type{
+ font-size:11px;
+ color:var(--accent);
+ font-weight:650;
+ line-height:1.45}
+.source-card h3{
+ font-size:18px;
+ line-height:1.35;
+ margin-bottom:9px}
+.source-card p{
+ font-size:14px;
+ color:var(--muted);
+ line-height:1.65}
+.source-card .source-scope{
+ font-size:11px;
+ color:var(--muted);
+ margin-top:10px}
+.source-open{
+ min-height:44px;
+ width:44px;
+ background:var(--surface);
+ border:1px solid var(--rule);
+ border-radius:50%;
+ font-size:20px}
+.source-index{
+ font-size:11px;
+ color:var(--muted);
+ margin-bottom:7px}
+.source-empty{
+ padding:40px;
+ background:var(--surface);
+ border-radius:var(--radius);
+ color:var(--muted)}
+.page-footer{
+ margin-top:48px;
+ border-top:1px solid var(--rule);
+ padding:22px 0 30px;
+ display:flex;
+ justify-content:space-between;
+ gap:20px;
+ color:var(--muted);
+ font-size:10px}
+.method-content h2{
+ font-size:29px;
+ margin:12px 0 20px}
+.method-content h3{
+ font-size:17px;
+ margin:26px 0 10px}
+.method-content p,.method-content li{
+ font-size:15px;
+ line-height:1.7;
+ color:var(--muted)}
+.method-content strong{
+ color:var(--ink)}
+dialog{
+ border:none;
+ background:var(--surface);
+ color:var(--ink);
+ padding:28px 32px 36px;
+ border-radius:28px;
+ box-shadow:var(--shadow);
+ width:min(690px,calc(100% - 32px));
+ max-height:calc(100dvh - 48px);
+ overflow:auto}
+dialog::backdrop{
+ background:var(--backdrop);
+ backdrop-filter:blur(3px)}
+.dialog-top{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:24px;
+ margin-bottom:12px;
+ color:var(--accent);
+ font-size:12px}
+.source-dialog-title{
+ font-size:27px;
+ line-height:1.25;
+ margin-bottom:20px}
+.source-dialog-copy{
+ font-size:16px;
+ line-height:1.75}
+.source-details{
+ display:grid;
+ gap:18px;
+ margin-top:25px;
+ padding-top:22px;
+ border-top:1px solid var(--rule)}
+.source-details dt{
+ font-size:11px;
+ color:var(--muted);
+ margin-bottom:5px}
+.source-details dd{
+ margin:0;
+ font-size:14px;
+ line-height:1.65}
+.source-link{
+ display:inline-flex;
+ gap:8px;
+ align-items:center;
+ margin-top:26px;
+ word-break:break-word}
+.toast{
+ position:fixed;
+ bottom:24px;
+ left:50%;
+ transform:translate(-50%,16px);
+ padding:12px 22px;
+ background:var(--ink);
+ color:var(--surface);
+ border-radius:30px;
+ font-size:13px;
+ opacity:0;
+ pointer-events:none;
+ z-index:100;
+ transition:opacity var(--speed) var(--ease),transform var(--speed) var(--ease)}
+.toast.visible{
+ opacity:1;
+ transform:translate(-50%,0)}
+.noscript{
+ padding:24px;
+ background:var(--amber-paper);
+ color:var(--amber)}
+.enter{
+ animation:enter var(--speed) var(--ease) both}
+@keyframes enter{
+ from{
+ opacity:.4;
+ transform:translateY(5px)}
+to{
+ opacity:1;
+ transform:none}
+}
+.sr-only{
+ position:absolute;
+ clip-path:inset(50%);
+ width:1px;
+ height:1px;
+ overflow:hidden;
+ white-space:nowrap}
+
+@media(hover:hover){
+ .persona-button:not([aria-current="true"]):hover{
+ background:var(--subtle)}
+.pain-button:not([aria-selected="true"]):hover,.block-button:hover{
+ border-color:var(--accent)}
+.evidence-button:hover,.filter-button:not([aria-pressed="true"]):hover{
+ background:var(--subtle)}
+.comparison-detail .evidence-button:hover{
+ background:var(--hover-on-ink)}
+.tabs button:not([aria-selected="true"]):hover{
+ background:var(--hover-tab)}
+.link-button:hover{
+ text-decoration:underline}
+.plain-button:hover{
+ color:var(--ink)}
+}
+
+@media(min-width:1500px){
+ .workspace{
+ grid-template-columns:290px minmax(0,1fr)}
+.sidebar{
+ padding-left:32px;
+ padding-right:24px}
+main{
+ padding-left:48px;
+ padding-right:56px}
+.pain-workbench{
+ grid-template-columns:330px minmax(0,1fr);
+ gap:32px}
+.pain-detail{
+ padding:40px}
+.profile-intro{
+ max-width:900px}
+}
+
+@media(max-width:1100px){
+ .workspace{
+ grid-template-columns:216px minmax(0,1fr)}
+.topbar{
+ padding:0 24px;
+ gap:24px}
+.topbar-description{
+ font-size:13px}
+.sidebar{
+ padding-left:12px;
+ padding-right:12px}
+.sidebar-heading{
+ font-size:9px;
+ padding-left:9px;
+ gap:8px}
+.persona-button{
+ padding:15px 10px;
+ gap:8px;
+ grid-template-columns:28px 1fr}
+.persona-button .letter{
+ width:27px;
+ height:31px;
+ font-size:14px}
+.persona-button .label{
+ font-size:12px}
+.persona-button .sub{
+ font-size:10px}
+main{
+ padding-left:24px;
+ padding-right:24px}
+.tabs button{
+ padding:11px 13px;
+ font-size:12px}
+.pain-workbench{
+ grid-template-columns:1fr}
+.pain-list{
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:8px}
+.pain-button{
+ padding:15px 12px;
+ gap:8px;
+ min-height:116px}
+.pain-button .pain-title{
+ font-size:12px}
+.pain-detail{
+ padding:28px}
+.source-card{
+ grid-template-columns:94px minmax(0,1fr) 44px;
+ gap:16px}
+.comparison-detail{
+ padding:24px}
+.comparison-grid{
+ gap:16px}
+}
+
+@media(max-width:760px){
+ .topbar{
+ height:72px;
+ padding:0 20px;
+ gap:18px}
+.wordmark{
+ font-size:30px}
+.wordmark span{
+ font-size:27px}
+.topbar-description{
+ display:none}
+.method-button{
+ font-size:11px;
+ gap:6px}
+.workspace{
+ display:block}
+.sidebar{
+ position:static;
+ padding:22px 20px 16px;
+ border-bottom:1px solid var(--rule)}
+.sidebar-heading{
+ padding:0 0 14px;
+ font-size:10px}
+.persona-nav{
+ grid-template-columns:repeat(5,minmax(0,1fr));
+ gap:6px}
+.persona-button{
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ gap:7px;
+ min-height:83px;
+ padding:10px 4px;
+ border-radius:15px;
+ text-align:center}
+.persona-button .letter{
+ width:24px;
+ height:26px;
+ font-size:12px}
+.persona-button .label{
+ font-size:10px;
+ white-space:nowrap}
+.persona-button .sub{
+ display:none}
+.persona-button .desktop-label{
+ display:none}
+.persona-button .mobile-label{
+ display:inline}
+.sidebar-note,.sidebar-source{
+ display:none}
+main{
+ border:0;
+ padding:0 20px}
+.viewbar{
+ padding:20px 0 26px;
+ gap:8px}
+.tabs{
+ padding:3px;
+ gap:0}
+.tabs button{
+ font-size:11px;
+ padding:10px 12px;
+ min-height:42px}
+.viewbar .icon-button{
+ width:36px;
+ height:40px}
+.profile-top{
+ padding-top:0;
+ padding-bottom:25px}
+.profile-intro{
+ font-size:16px}
+.identity-line{
+ font-size:11px;
+ gap:7px 15px}
+.profile-context{
+ gap:20px;
+ padding:22px 0;
+ margin-bottom:28px}
+.context-copy{
+ font-size:13px}
+.context-title{
+ font-size:9px}
+.criteria{
+ margin-bottom:29px}
+.criteria-list{
+ gap:6px}
+.criteria-list span{
+ font-size:11px;
+ padding:8px 11px}
+.section-title-row{
+ display:block}
+.section-title-row p{
+ margin-top:8px;
+ font-size:11px}
+h1{
+ font-size:32px;
+ line-height:1.14}
+h2{
+ font-size:23px}
+.pain-list{
+ grid-template-columns:1fr}
+.pain-button{
+ min-height:62px;
+ padding:16px;
+ gap:14px;
+ align-items:center}
+.pain-button .pain-title{
+ font-size:14px}
+.pain-number{
+ padding:0}
+.pain-detail{
+ padding:25px 22px;
+ border-radius:24px}
+.pain-detail h3{
+ font-size:22px}
+.pain-detail .explanation,.answer-block p,.answer-block li{
+ font-size:14px}
+.objection p{
+ font-size:17px}
+.copy-sample{
+ padding:19px 20px}
+.copy-sample p{
+ font-size:16px}
+.section-title-row h2{
+ font-size:23px}
+.structure-intro p{
+ font-size:14px}
+.comparison-detail{
+ padding:24px 22px}
+.comparison-detail .detail-columns{
+ grid-template-columns:1fr;
+ gap:20px}
+.comparison-detail .why{
+ font-size:14px}
+.comparison-detail .detail-columns p{
+ font-size:13px}
+.comparison-topline{
+ align-items:flex-start;
+ gap:15px}
+.legend{
+ gap:8px;
+ flex-wrap:wrap;
+ font-size:9px;
+ max-width:200px}
+.filter-button{
+ font-size:10px;
+ padding:7px 10px}
+.comparison-grid{
+ gap:12px}
+.column-title{
+ display:block}
+.column-title h3{
+ font-size:15px}
+.column-title span{
+ font-size:10px}
+.block-button{
+ grid-template-columns:18px minmax(0,1fr);
+ gap:5px;
+ padding:12px 10px;
+ min-height:88px;
+ border-radius:12px}
+.block-arrow{
+ display:none}
+.block-title{
+ font-size:11px}
+.block-description{
+ font-size:10px}
+.block-order{
+ font-size:9px}
+.action-tag{
+ font-size:9px}
+.source-header p{
+ font-size:14px}
+.source-card{
+ grid-template-columns:minmax(0,1fr) 44px;
+ gap:10px;
+ padding:23px 0}
+.source-type{
+ grid-column:1/-1;
+ font-size:10px}
+.source-card h3{
+ font-size:17px}
+.source-card p{
+ font-size:13px}
+.source-card .source-scope{
+ font-size:10px}
+.source-filter{
+ gap:6px}
+.page-footer{
+ font-size:9px;
+ display:block;
+ padding-top:20px}
+.page-footer span+span{
+ display:block;
+ margin-top:7px}
+dialog{
+ padding:20px 22px 28px;
+ border-radius:24px}
+.source-dialog-title{
+ font-size:24px}
+.method-content h2{
+ font-size:25px}
+.method-content p,.method-content li{
+ font-size:14px}
+.conditional-note{
+ font-size:12px}
+}
+
+@media(min-width:761px){
+ .mobile-label{
+ display:none}
+}
+
+@media(max-width:374px){
+ .topbar{
+ padding:0 14px}
+.method-button{
+ font-size:10px}
+.sidebar{
+ padding-left:14px;
+ padding-right:14px}
+main{
+ padding:0 14px}
+.tabs button{
+ font-size:10px;
+ padding:9px 9px}
+.viewbar{
+ gap:4px}
+.viewbar .icon-button{
+ width:30px}
+.persona-button .label{
+ font-size:9px}
+.profile-context{
+ grid-template-columns:1fr;
+ gap:20px}
+.comparison-detail{
+ padding:22px 18px}
+.comparison-topline{
+ display:block}
+.comparison-topline .filter-button{
+ margin-top:12px}
+}
+
+@media(prefers-reduced-motion:reduce){
+ html{
+ scroll-behavior:auto}
+*,*::before,*::after{
+ animation:none!important;
+ transition:none!important}
+button:active{
+ transform:none}
+}
+
+@media print{
+ .topbar,.sidebar,.viewbar,.page-footer,.evidence-button,.icon-button,.link-button{
+ display:none}
+main{
+ border:0;
+ padding:0}
+.workspace{
+ display:block}
+.pain-workbench{
+ display:block}
+.pain-list{
+ display:none}
+.pain-detail{
+ padding:0;
+ background:transparent}
+.comparison-grid{
+ break-inside:avoid}
+body{
+ background:white}
+.comparison-detail{
+ color:var(--ink);
+ background:var(--subtle)}
+.comparison-detail *{
+ color:var(--ink)!important}
+}
+
+
+/* Shared structure: all pain-to-block links stay visible for every client. */
+.block-coverage{margin:26px 0 28px;border-top:1px solid var(--rule-on-ink);border-bottom:1px solid var(--rule-on-ink);padding:22px 0 6px}
+.block-coverage h3{font-size:18px;color:var(--surface);margin-bottom:14px}
+.coverage-row{display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;padding:16px 0;border-top:1px solid var(--rule-on-ink)}
+.coverage-row:first-of-type{border-top:0}
+.coverage-client{display:flex;align-items:flex-start;gap:9px;background:transparent;text-align:left;color:var(--lilac);font-size:11px;line-height:1.5;padding:0;min-height:44px}
+.coverage-client:hover{color:var(--surface)}
+.coverage-letter{display:grid;place-items:center;flex:0 0 27px;width:27px;height:27px;border-radius:50%;background:var(--lilac);color:var(--ink);font-weight:700}
+.coverage-pain{font-weight:600;font-size:14px;line-height:1.45;color:var(--surface)}
+.coverage-pain>span{color:var(--pink);font-size:11px;margin-right:4px}
+.coverage-answer{font-size:13px;line-height:1.65;color:var(--lilac);margin-top:7px}
+.coverage-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+.coverage-tag{display:inline-flex;align-items:center;gap:4px;padding:2px 6px;border-radius:9px;background:var(--subtle);color:var(--ink);font-size:9px;line-height:1.5}
+.coverage-tag b{font-weight:750}
+.comparison-detail{scroll-margin-top:24px}
+@media(max-width:760px){.coverage-row{grid-template-columns:1fr;gap:10px}.coverage-client{min-height:27px;align-items:center;font-size:12px}.coverage-answer{font-size:13px}.coverage-tags{gap:4px}.coverage-tag{font-size:9px}.block-coverage{margin:20px 0;padding-top:18px}}
+@media print{.coverage-client,.coverage-pain,.coverage-answer,.block-coverage h3{color:var(--ink)!important}.coverage-letter{border:1px solid var(--rule)}}
+
+</style>
+  <script>window.BLOOM_DATA={"meta":{"title":"Клиенты Bloom и структура сайта","date":"2026-12-15","dateLabel":"","method":"Качественный анализ брифа, публичных обсуждений покупателей и сайтов агентств. Не репрезентативный опрос."},"personas":[{"id":"A","who":"Руководитель или маркетолог клиники выбирает либо меняет агентство","trigger":"Нужно загрузить новое направление или нового врача; прежний подрядчик показывает активность, но его вклад в бизнес непонятен.","goal":"Понять, какие пациенты приходят, на какие процедуры, во что обходится привлечение и кто отвечает за каждый этап.","pains":[{"id":"A1","label":"Заявки не равны записям и оплатам","detail":"Владелец практики описывает красивый сайт и расходы на рекламу при слабом видимом результате. Другой покупатель прямо спрашивает, как отслеживать лиды и ROI. Это запрос на понятный вклад подрядчика; сами жалобы не доказывают причину плохого результата.","objection":"Вы покажете клики и обращения. Как я пойму, что это помогло клинике?","siteAnswer":"Показать разобранный кейс и образец отчёта: период, направление, рекламный расход, обращения, записи, явки и оплаты — только там, где эти этапы действительно измерены. Отдельно подписать пропуски данных.","copyExample":"Посмотрите, что мы измеряли: обращения → записи → визиты. Там, где нет данных об оплатах, мы не называем результат выручкой.","proofNeeded":"Исходные выгрузки рекламы и CRM, определения этапов, метод атрибуции, период и полный состав затрат. Без них нельзя заявлять стоимость пациента или окупаемость.","sourceIds":["R1","R4","C0"],"support":"cross-market-buyer","blockIds":["n4"],"relatedBlockIds":["n3","n4","n10"],"currentGap":"В исходнике обещан путь от обращения до лечения и выручки, но не показаны определения этапов и источники отчёта. Посетитель не видит, как Bloom отличает заявку от записи, состоявшегося визита и оплаты."},{"id":"A2","label":"Продвигают не те направления клиники","detail":"В публичном рассказе владелец эстетической/имплантационной практики жалуется на несоответствие таргетинга желаемым пациентам. В российском отзыве маркетолог искал экспертизу именно в стоматологии. Отсюда важен не общий логотип клиники, а совпадение задачи, направления и подхода.","objection":"Вы умеете продвигать клиники вообще. А моё направление с моим чеком и загрузкой?","siteAnswer":"Дать фильтры кейсов по типу практики и задаче. Внутри — какие услуги продвигали, кому, что исключали, какая была свободная мощность и почему выбрали канал.","copyExample":"Кейс начинается с задачи клиники: какое направление требовалось загрузить и каких пациентов было важно привлечь.","proofNeeded":"Подтверждённые релевантные проекты, согласование раскрытия, сведения о направлении и предложении. Опыт одной стоматологии не доказывает экспертизу во всех медицинских специальностях.","sourceIds":["R2","R9","C0"],"support":"cross-market-buyer","blockIds":["n2"],"relatedBlockIds":["n2","n3","n5","n10"],"currentGap":"В услугах упомянут выбор приоритетных процедур, но на странице нет понятного входа от конкретного направления клиники. Не видно, как учитываются нужная услуга, доступность врачей и возможность принимать новых пациентов."},{"id":"A3","label":"Непонятно, где заканчивается реклама и начинается работа администратора","detail":"Счётчик обращений сам по себе не объясняет, кто ответил, назначил приём и вернул пропущенный звонок. Это наша гипотеза о необходимом разграничении ответственности. В российском отзыве клиника отдельно планирует обучение администраторов; это не доказательство такого дефицита у клиентов Bloom.","objection":"Если обращения не превратятся в визиты, вы скажете, что виноват администратор?","siteAnswer":"Нарисовать короткую цепочку от объявления до визита и подписать владельца каждого шага: агентство, администратор, CRM, руководитель. Указать, какие интеграции и проверки входят, а какие обсуждаются отдельно.","copyExample":"До запуска согласуем, кто принимает обращения, где фиксируются записи и как разбираются потери между этапами.","proofNeeded":"Реальный регламент Bloom, доступные интеграции, согласованный список обязанностей, пример разбора воронки. Нельзя обещать работу с CRM и обучение отдела продаж, пока это не подтверждено.","sourceIds":["R1","R9","C0"],"support":"inference","blockIds":["n4"],"relatedBlockIds":["n4","n5","n7"],"currentGap":"В исходнике переписку по умолчанию ведёт клиника, а участие Bloom согласуется отдельно. Эта граница не показана рядом с этапами записи: посетителю приходится самому выяснять, кто отвечает на обращение, контролирует ответ и возвращается к пациенту."}],"decisionCriteria":["Кейс с похожей задачей и направлением","Понятные бизнес-метрики и границы измерения","Распределение ответственности с клиникой","Доступность команды и порядок решения проблем"],"limits":["Сценарий подтверждён публичными историями отдельных покупателей, а не репрезентативной выборкой UAE.","Жалобы на конкретного подрядчика — неподтверждённые заявления авторов; их используем как свидетельство тревог, не как установленное нарушение."]},{"id":"B","who":"Владелец или маркетолог бизнеса, которому нужна конкретная услуга","trigger":"В команде уже есть маркетолог или подрядчики, но не хватает конкретной функции: контента, рекламы, сайта или репутации.","goal":"Закрыть измеримую задачу с понятным объёмом работ и встроить исполнителя в действующую команду.","pains":[{"id":"B1","label":"Нужна одна задача, предлагают весь пакет","detail":"В российском отзыве директор по маркетингу описывает передачу агентству именно репутационных задач, сохраняя внутренний отдел. Это показывает реальный сценарий частичного аутсорсинга. Возражение против полного пакета — наша гипотеза, которую ещё нужно проверить у клиентов Bloom.","objection":"У нас уже есть маркетолог. Зачем мне покупать весь маркетинг заново?","siteAnswer":"Разделить вход по задаче: выбрать конкретную услугу или обсудить комплексное сопровождение. У каждой услуги показать самостоятельный результат и необходимые зависимости.","copyExample":"Есть своя команда? Обсудим конкретную задачу и то, какую часть работы берёт на себя Bloom.","proofNeeded":"Подтверждение команды Bloom, какие услуги действительно доступны отдельно, минимальный объём и условия. Нельзя делать вид, что модульная покупка уже существует, если продаётся только пакет.","sourceIds":["R9","C0"],"support":"inference","blockIds":["n2"],"relatedBlockIds":["n1","n2","n5","n8","n10","n11"],"currentGap":"На странице есть широкий список работ, но основной выбор ведёт к трём пакетам на три месяца. Отдельно названы разовые CRM/AI, а возможность обсудить одну другую задачу не оформлена как понятный маршрут."},{"id":"B2","label":"Непонятно, что именно входит в услугу","detail":"Врач в Charlotte спрашивает, предоставит ли команда сценарии и нужно ли самому снимать. Отзыв маркетолога компании в Dubai также перечисляет отдельно идеи, дизайн, производство и ведение сообщества. Слово «контент» не заменяет состав работ.","objection":"Вы сделаете съёмку и тексты или пришлёте план, который мне придётся выполнять самому?","siteAnswer":"Сделать раскрывающиеся составы услуг: что получаю, что готовлю я, кто согласует, сколько итераций, что не входит. Для контента разделить идеи, сценарий, съёмку, монтаж и публикацию.","copyExample":"До старта вы видите состав работы: результат, материалы с вашей стороны и этапы согласования.","proofNeeded":"Утверждённые спецификации услуг, реальные производственные возможности, лимиты правок и сроки. Количество роликов, съёмочных дней и публикаций нельзя придумывать.","sourceIds":["R3","R7","C0"],"support":"cross-market-buyer","blockIds":["n5"],"relatedBlockIds":["n5","n7","n8"],"currentGap":"Услуги описаны преимущественно названиями направлений работ. Для отдельной задачи не собраны в одном месте конкретный результат, исключения, необходимые материалы и условия приёмки."},{"id":"B3","label":"Как агентство встроится в мою команду","detail":"Маркетолог российской стоматологии положительно описывает освобождение внутреннего отдела от репутационных задач при сохранении согласований. Это конкретный сценарий совместной работы, а не основание считать, что любая клиника хочет заменить штатный маркетинг.","objection":"Кто будет ставить задачи, согласовывать и передавать данные между вами и нашим маркетологом?","siteAnswer":"Показать модель взаимодействия: контактное лицо, общая задача, доступы, календарь согласований, отчёт и передача результата. Добавить кейс работы вместе с внутренним маркетологом, если он есть.","copyExample":"На старте фиксируем роли: кто согласует материалы, управляет кабинетами и принимает результат работы.","proofNeeded":"Реальный процесс Bloom и пример совместного проекта. Нельзя обещать бесшовное подключение к любой CRM или любому процессу без проверки.","sourceIds":["R9","C0"],"support":"cross-market-buyer","blockIds":["n5"],"relatedBlockIds":["n4","n5","n6","n7","n9"],"currentGap":"Команда Bloom представлена, но порядок подключения к действующей команде клиента не описан. Не видно, кто ставит задачи, кто согласует материалы и как распределяются обязанности с текущим агентством или штатным маркетологом."}],"decisionCriteria":["Можно купить нужную часть работ","Есть конкретные результаты и ограничения услуги","Ясна нагрузка на внутреннюю команду","Понятны согласования, доступы и передача результата"],"limits":["B — ситуация покупки, а не отдельная отрасль: сюда может попасть та же клиника, врач или салон.","Данные Dubai в R7 включают маркетинговую компанию, а не медицинского покупателя; перенос в медицину требует проверки."]},{"id":"C","who":"Частный врач или специалист, который развивает свою практику","trigger":"Открывает практику, хочет привлечь пациентов на конкретную экспертизу или высвободить собственное время, сохранив профессиональное лицо.","goal":"Получать подходящие обращения и развивать практику без превращения самостоятельного ведения маркетинга во вторую работу.","pains":[{"id":"C1","label":"Некогда придумывать и снимать контент","detail":"Владелец новой практики в Charlotte прямо пишет, что не успевает заниматься монтажом, публикациями, рекламой и учиться всему с нуля. Затем уточняет, кто придумает сценарии и сколько должен делать он сам.","objection":"Чтобы нанять вас, мне всё равно придётся каждый день быть сценаристом и блогером?","siteAnswer":"Показать один реальный цикл производства: короткий бриф → идеи команды → согласование врача → съёмка → монтаж → публикация. Вынести подтверждённое время участия врача.","copyExample":"Посмотрите, какие решения готовит команда и на каких шагах нужно участие врача.","proofNeeded":"Измеренная нагрузка в действующем проекте и описание ролей. Не писать «час в месяц» или «полностью без вашего участия» без фактической проверки.","sourceIds":["R3","C0"],"support":"cross-market-buyer","blockIds":["n6"],"relatedBlockIds":["n5","n6","n7"],"currentGap":"Start включает съёмки, но не объясняет, кто придумывает темы и готовит сценарии. Специалист не может понять, какое участие требуется от него до съёмки, в кадре и при согласовании материалов."},{"id":"C2","label":"Шаблонный маркетинг не передаёт мою практику","detail":"Представитель частной практики в Southern California называет предложения агентств похожими друг на друга; другой владелец описывает несоответствие продвижения своей высокочековой специализации. Риск для индивидуального голоса врача — наш вывод из этих наблюдений.","objection":"У меня своя специализация и манера общения. Вы сделаете такой же профиль, как всем?","siteAnswer":"Показать связку: интервью со специалистом → его позиция и темы → примеры материалов. Объяснить процесс проверки медицинского смысла и согласования перед публикацией.","copyExample":"Сначала разбираемся в вашей практике и подходе. Затем показываем, как они превращаются в темы и материалы.","proofNeeded":"Реальные примеры до/после, согласованные с врачом, и процесс проверки содержания. Нельзя утверждать, что любой текст юридически или медицински безопасен без профильной проверки.","sourceIds":["R2","R4","C0"],"support":"inference","blockIds":["n6"],"relatedBlockIds":["n1","n2","n3","n5","n6","n9"],"currentGap":"Частные специалисты названы в предложении, но не показан процесс адаптации контента под конкретного врача и его практику. Нет примера, как сохраняются его стиль, профессиональные формулировки и право согласовать материал до публикации."},{"id":"C3","label":"Красивый профиль не объясняет, как растёт практика","detail":"В семье владельца частной практики появился конкретный бизнес-триггер: основатель хочет меньше работать, нанять другого врача и привлечь достаточно пациентов. Такой запрос шире эстетики профиля и количества публикаций.","objection":"Мне нужны пациенты на мою экспертизу. Почему вы начинаете с оформления и охватов?","siteAnswer":"Начинать ветку врача с его цели: открытие, отдельная услуга, расширение или узнаваемость. В кейсе показать путь от этой цели к выбранным каналам и зафиксированному результату.","copyExample":"Сначала задача практики. Затем — каналы и материалы, которые должны помочь её решить.","proofNeeded":"Кейс с зафиксированной исходной задачей и связанным с ней результатом. Нельзя обещать пациентов на основе одних охватов или красивого профиля.","sourceIds":["R4","R1","C0"],"support":"cross-market-buyer","blockIds":["n4"],"relatedBlockIds":["n3","n4"],"currentGap":"В предложении для специалиста перечислены контент и реклама, но не показано, как результат связывают с обращениями и записями в его практику. Не объяснено, какие показатели доступны без данных о визитах и какие можно проверить вместе с клиентом."}],"decisionCriteria":["Понятно, сколько моего времени потребуется","Сохраняется профессиональная позиция и контроль содержания","Показан опыт с сопоставимой практикой","Услуги связаны с целью практики, а не только с выпуском контента"],"limits":["Частный врач и собственник клиники могут быть одним человеком; нельзя считать A и C непересекающимися группами.","Возраст, доход, язык общения и предпочтения в соцсетях из этих источников не установлены."]},{"id":"D","who":"Покупатель сравнивает агентства, способы продвижения и условия договора","trigger":"Получил несколько предложений, сомневается между агентством, штатным специалистом и самостоятельным продвижением; сталкивался с непрозрачными условиями.","goal":"До обязательств понять полную стоимость, состав работ, критерии проверки и последствия выхода.","pains":[{"id":"D1","label":"Цена агентства — ещё не весь бюджет","detail":"Новый владелец medspa в Austin описывает договор с комиссией и переживает, как изменится плата по мере роста бизнеса. Врач из Charlotte отдельно просит раскрыть цены и состав до звонка. Проблема — сравнить весь объём обязательств, а не один ценник.","objection":"Кроме вашего тарифа, сколько ещё нужно на рекламу, съёмку, сервисы и комиссию?","siteAnswer":"Показать стоимость услуг отдельно от медиабюджета, разовых работ и внешних подписок. Для комиссии — база расчёта, ограничения и пример с подписанными допущениями.","copyExample":"Разделяем оплату команды и рекламный бюджет. Дополнительные расходы перечисляем до старта.","proofNeeded":"Актуальные тарифы Bloom, состав включений и исключений, валюта, применимые налоги и условия расчёта. Числа из чужого Reddit не являются рыночным ориентиром UAE.","sourceIds":["R6","R3","C0"],"support":"cross-market-buyer","blockIds":["n8"],"relatedBlockIds":["n8"],"currentGap":"Цена пакета, срок договора, рекламный бюджет и доплата за переписку находятся в разных частях предложения. Рядом с ценой нет единого состава обязательных и возможных расходов и суммы работы команды за три месяца."},{"id":"D2","label":"Неясно, что будет сделано и когда оценивать","detail":"Покупатели задают вопросы о scope, цене и ожидаемом результате; в локальном отзыве клиники UAE отдельно отмечены состав работ и соблюдение сроков. Из этого следует потребность в проверяемом плане, но не универсальный срок окупаемости.","objection":"Что произойдёт в первый месяц и по каким признакам мы решим, что работа идёт правильно?","siteAnswer":"Показать этапы с конкретными результатами и зависимостями: подготовка, запуск, сбор данных, корректировки. Разделить дату готовности материалов и срок получения бизнес-результата.","copyExample":"На каждом этапе — результат работы, ответственный и условия перехода к следующему шагу.","proofNeeded":"Реальный план Bloom, доступность команды, время согласований и стартовые данные. Нельзя обещать фиксированный срок роста без данных проекта.","sourceIds":["R3","R5","R8","C0"],"support":"inference","blockIds":["n7"],"relatedBlockIds":["n7","n8","n10"],"currentGap":"Процесс расписан по месяцам, но результат первого месяца не согласован с составом каждого пакета: общая схема обещает готовую CRM, которой нет в перечне Start. Из страницы трудно понять, что именно клиент получит к контрольной дате и когда оценивать подготовку, запуск и дальнейшую работу."},{"id":"D3","label":"Страшно зависеть от подрядчика и потерять активы","detail":"Владелец практики публично описывает конфликт при завершении сотрудничества и утверждает, что его домен перенаправили. Достоверность нарушения не установлена. История показывает предмет страха: права, доступы и работа сайта после расставания.","objection":"Если я уйду, у меня останутся сайт, домен, рекламные кабинеты, данные и материалы?","siteAnswer":"До заявки дать краткие условия: кому принадлежат активы, кто администратор кабинетов, минимальный срок, уведомление о завершении, передача материалов и возможные ограничения лицензий.","copyExample":"Обсудим права и доступы до запуска: что остаётся у вас и как проходит передача при завершении работы.","proofNeeded":"Проверенные договорные условия и фактическая схема доступов Bloom. Нельзя обещать полную собственность на лицензируемые шрифты, музыку, платформы или сторонние сервисы.","sourceIds":["R2","C0"],"support":"cross-market-buyer","blockIds":["n9"],"relatedBlockIds":["n9"],"currentGap":"В исходнике сказано, что кабинеты и CRM принадлежат клиенту, но порядок работы с доступами и завершения сотрудничества не раскрыт. Неясно, как передаются материалы, отзываются права подрядчика и сохраняется доступ клиента к своим активам."}],"decisionCriteria":["Полная стоимость понятна до обязательств","Есть состав работ и этапы проверки","Ясно, кому агентство подходит и кому пока рано","Понятны минимальный срок, выход, права и доступы"],"limits":["D — стадия выбора, которая пересекается с A, B, C и E.","Ни ожидания ROI, ни комиссия чужой компании не доказывают приемлемую цену или модель оплаты для Bloom."]},{"id":"E","who":"Владелец салона, spa или beauty-практики","trigger":"Есть свободные слоты, требуется развивать отдельную услугу или привлечь более подходящих клиентов; существующие публикации не дают понятной записи.","goal":"Связать продвижение с загрузкой подходящих услуг и удержанием клиентов в рамках своего формата бизнеса.","pains":[{"id":"E1","label":"Интерес к салону есть, записей нет","detail":"Самозанятый эстетист описывает продвижение в соцсетях, через печатные материалы и знакомых: люди выражают интерес, но не звонят и не записываются. Это голос оператора beauty-бизнеса; покупка услуг агентства и география UAE не подтверждены.","objection":"Люди уже ставят лайки и обещают прийти. Что изменится в реальной записи?","siteAnswer":"Показать путь клиента от конкретной услуги и предложения до записи: куда ведёт материал, видны ли локация, цена или условия, кто отвечает. Результаты кейса подписывать как записи, а не интерес.","copyExample":"Разбираем весь путь до записи: предложение, переход, ответ и подтверждение визита.","proofNeeded":"События перехода и записи, настройки отслеживания и доступ к фактическим бронированиям. Нельзя приписывать весь рост записей одному посту без атрибуции.","sourceIds":["R10","C0"],"support":"cross-market-buyer","blockIds":["n4"],"relatedBlockIds":["n3","n4","n10"],"currentGap":"Есть примеры beauty/spa и общая проблема потери обращений, но не показан отдельный путь клиента салона от интереса до записи и визита. Нельзя увидеть, на каком этапе проверяют потерю записи и кто отвечает за следующий контакт."},{"id":"E2","label":"Нужна загрузка и возвращение клиентов, а не только охват","detail":"Самоидентифицированный владелец салона в обсуждении ПО перечисляет повторную запись, загрузку кресел и возврат клиентов как нужные ему показатели. Комментарий содержит продвижение продукта, поэтому это слабый сигнал. Перенос в требования к агентству — наша рабочая гипотеза.","objection":"Вы приведёте новых людей. А как это связано с загрузкой нужного мастера и повторной записью?","siteAnswer":"В beauty-кейсе отделить привлечение от повторной записи, показать услугу и доступные слоты. Уточнить, входит ли работа с базой и системой бронирования или остаётся задачей салона.","copyExample":"До запуска уточняем, какие услуги и слоты нужно загрузить и какие данные о повторной записи доступны.","proofNeeded":"Согласованный scope Bloom и данные бронирования по услугам/мастерам. Нельзя обещать удержание, автоматические рассылки или снижение неявок, если агентство этим не управляет.","sourceIds":["R11","C0"],"support":"inference","blockIds":["n5"],"relatedBlockIds":["n3","n4","n5","n10"],"currentGap":"В перечне работ упоминается реактивация, но посетитель салона или spa не видит отдельного состава работы с загрузкой и повторными визитами. Привлечение новых обращений и возвращение существующих клиентов не разделены по задачам и способу проверки результата."},{"id":"E3","label":"Нет уверенности, что агентство понимает мой формат","detail":"На Clutch менеджер Suluu Style Ladies Salon в Dubai указывает рейтинг, попадание в бюджет и соотношение цены и ценности как причины выбора. Потенциальный покупатель medspa отдельно сомневается в агентствах с малым отраслевым опытом. Салон, медицинский spa и клиника требуют разной проверки релевантности.","objection":"На сайте одни клиники. Вы работали с бизнесом моего типа и моего масштаба?","siteAnswer":"Если beauty-направление подтверждено, дать отдельный вход с релевантными примерами, условиями и результатами. При отсутствии проектов честно предложить обсуждение задачи и не переносить медицинские кейсы как доказательство опыта салонов.","copyExample":"Выберите свой формат: салон, spa или частный специалист. Покажем релевантный опыт и обсудим ограничения задачи.","proofNeeded":"Подтверждение команды Bloom, что эти форматы входят в позиционирование, и реальные релевантные проекты. Нельзя заявлять существующую beauty-экспертизу лишь на основании этой рекомендации.","sourceIds":["R7","R5","C0"],"support":"inference","blockIds":["n3"],"relatedBlockIds":["n2","n3","n5","n11"],"currentGap":"В кейсах есть beauty/spa, но основное обещание, терминология и форма обращены к клинике. Посетитель салона не получает ясного ответа, работает ли Bloom сейчас с его форматом и какой опыт относится именно к этой задаче."}],"decisionCriteria":["Опыт с сопоставимым типом бизнеса","Понятная связь с записью на услугу","Стоимость соотносится с задачей и масштабом","Границы работы с бронированием и повторными визитами обозначены"],"limits":["Отдельный beauty-сценарий — предложение по расширению; его приоритет для Bloom требует подтверждения команды Bloom.","Medspa в США не равно немедицинскому салону в Dubai.","В локальном отзыве салона описание scope смешивает услуги самого салона с работой агентства, поэтому оно не используется как надёжное описание поставки."]}],"originalBlocks":[{"id":"o1","order":1,"title":"Первый экран","summary":"Маркетинг и продажи для клиник и специалистов. Вопрос о пациентах, которые не доходят до кресла; бесплатный разбор и WhatsApp.","pages":[1],"coverage":["A","C","D"],"gap":"Основной вопрос описывает уже существующие заявки клиники. Не виден вход с одной задачей; частная практика названа, но раскрыта слабо."},{"id":"o2","order":2,"title":"Четыре карточки болей","summary":"Рекламная отдача, потерянные заявки, неявки и прошлое неудачное агентство. Числа и возможный калькулятор.","pages":[1,2],"coverage":["A","D"],"gap":"Нет ситуации отдельной услуги и участия специалиста в контенте. Пример потерь не учитывает вероятность оплаты; наблюдение beauty нельзя выдавать за норму клиник."},{"id":"o3","order":3,"title":"Бесплатный разбор","summary":"30 минут: пройти путь клиента, найти узкое место, предложить 2–3 шага без обязательств.","pages":[2],"coverage":["A","D"],"gap":"Непонятно, что нужно прислать до встречи и в каком виде останутся рекомендации. Назначение разговора не заменяет доказательства компетенции."},{"id":"o4","order":4,"title":"Четыре кейса и видеоотзыв","summary":"Опыт команды Bloom в beauty, spa, эстетике и выездных проектах; названия обезличены, заявлены результаты.","pages":[2,3],"coverage":["A","E"],"gap":"Читателю клиники нужно понять переносимость опыта. В исходнике есть служебная оговорка о смешанных данных одного кейса; нельзя публиковать неподтверждённую окупаемость."},{"id":"o5","order":5,"title":"Что Bloom берёт на себя","summary":"Анализ, стратегия, каналы и контент, CRM и скрипты, AI, аналитика.","pages":[3,4],"coverage":["A","B","C"],"gap":"Список не показывает владельца каждого этапа и предел пакета. Покупатель одной услуги не видит отдельного объёма; переписка по умолчанию остаётся у клиента."},{"id":"o6","order":6,"title":"AI и безопасность данных","summary":"Автоматизация рекламы, отчётов, ответов; сервер, NDA, собственность кабинетов и CRM.","pages":[4],"coverage":["A","D"],"gap":"Техническая схема, провайдеры и условия передачи данных не раскрыты. Нельзя подтверждать обещание отсутствия передачи третьим лицам одним NDA."},{"id":"o7","order":7,"title":"Как мы работаем","summary":"Месяц подготовки, месяц запуска маркетинга, месяц работы с продажами. Еженедельный Zoom с цифрами.","pages":[5],"coverage":["A","C","D"],"gap":"Реклама и CRM обещаны готовыми в первом месяце для всех, хотя Start явно не включает CRM. Не определены контрольные точки и участие клиента."},{"id":"o8","order":8,"title":"Команда","summary":"Руководитель проекта, AI-интегратор, таргетолог и ассистент/SMM; фото обязательны.","pages":[5,6],"coverage":["A","C"],"gap":"Биографии не отвечают полностью на вопрос, кто ведёт конкретный проект, кто согласует контент и кто принимает решения."},{"id":"o9","order":9,"title":"Три пакета","summary":"Start 5000, Growth 10000, Full Cycle от 15000 AED/мес. Договор на три месяца; реклама отдельно.","pages":[6,7],"coverage":["A","C","D"],"gap":"Состав нужно сопоставлять по ответственности. Вне видимого сравнения остаются дополнительные расходы, переписка, внедрение, подписки и общая сумма обязательства."},{"id":"o10","order":10,"title":"Частые вопросы","summary":"Цена, три месяца, первый месяц без продаж, переписка, кабинеты, данные и медицинская реклама.","pages":[7],"coverage":["A","C","D"],"gap":"Ключевые условия спрятаны после тарифов. Ответ по согласованию медрекламы оставлен незаполненным; универсальная безопасность не доказана."},{"id":"o11","order":11,"title":"Ограниченный набор","summary":"Не больше пяти проектов Full Cycle; ручной счётчик свободных мест и отдельный CTA.","pages":[8],"coverage":["A","D"],"gap":"Условие Full Cycle выглядит ограничением всего агентства. Другие пакеты и частные специалисты могут решить, что предложение не для них."},{"id":"o12","order":12,"title":"Финальная форма и WhatsApp","summary":"Имя, название клиники, WhatsApp, выбор текущей проблемы. Затем ассистент согласует время.","pages":[8,9],"coverage":["A","D"],"gap":"Название клиники исключает часть самостоятельных специалистов. Не описаны отдельная задача, свободное объяснение и реальный срок ответа вместо незаполненного значения."}],"proposedBlocks":[{"id":"n1","order":1,"title":"Первый экран: кому и с чем помогает Bloom","summary":"Сохранить бесплатный разбор, расширить распознавание задачи.","from":["o1"],"action":"rewrite","personaIds":["A","B","C","D"],"painIds":["B1","C2"],"why":"Вопрос про кресло подходит действующей клинике, но не объясняет отдельную задачу или продвижение врача.","change":"Назвать клиники и частную практику; дать переход к услугам и цене рядом с разбором. Не добавлять beauty в главное обещание до решения команды Bloom.","copyExample":"Маркетинг и работа с заявками для клиник и частных специалистов в Дубае. На бесплатном разборе обсудим, что сейчас мешает получать записи.","proofNeeded":"Согласованный список клиентов, услуг и реально доступный результат разбора.","measure":"Переходы к нужной задаче; доля подходящих обращений с первого экрана.","sourceIds":["C0","C2","C8"],"status":"recommendation","currentGap":"Клиники и частные специалисты названы, но первый экран ведёт всех к одному разбору потерь. Быстрый переход к своей задаче, составу услуг и цене не обозначен."},{"id":"n2","order":2,"title":"Выбор задачи: комплексно или точечно","summary":"Посетитель выбирает знакомую ситуацию, а не тариф по названию.","from":["o2"],"action":"rewrite","personaIds":["A","B","C","D","E"],"painIds":["A2","B1","C2","E3"],"why":"Четыре исходные боли преимущественно про потери клиники. Тип бизнеса и ситуация выбора пересекаются.","change":"Добавить входы: проверить рекламу и запись, закрыть одну задачу, продвигать свою практику, понять бюджет. Beauty показывать условно, если направление утверждено. В клиническом маршруте спрашивать, какое направление или процедура сейчас в приоритете; не считать все заявки одинаково полезными.","copyExample":"Нужны реклама, сайт или контент? Расскажите, какую часть работы хотите передать. На разборе определим подходящий объём.","proofNeeded":"Готовность Bloom к отдельным услугам. Проверенные допущения для любого калькулятора.","measure":"Выбор сценария; переход в соответствующий раздел; качество заявки по выбранной задаче.","sourceIds":["C0","C1","C3"],"status":"recommendation","currentGap":"Блок болей объединяет посетителей вокруг потерь заявок. Он не помогает выбрать свою задачу: направление клиники, отдельную работу, частную практику или обсуждение бюджета."},{"id":"n3","order":3,"title":"Кейсы: задача, роль, действия, результат","summary":"Сначала релевантное доказательство, затем детали услуги.","from":["o4"],"action":"move","personaIds":["A","C","E"],"painIds":["A1","A2","C2","C3","E1","E2","E3"],"why":"NDA не мешает раскрыть ход работы и период. Beauty-опыт не равен клиническому кейсу Bloom.","change":"Фильтр по типу проекта; для каждого показать исходную задачу, роль команды Bloom, выполненные изменения, период и источник измерения. Смешанные цифры убрать до проверки. Для практики показать согласованный стиль и связь продвижения с обращениями. Для beauty, если направление утверждено, разделить новые записи и возвращение клиентов; приводить данные только при одинаковом периоде и определении метрик.","copyExample":"В этом проекте команда Bloom отвечала за маркетинг и работу с обращениями. Показываем, что изменили в записи и как проверяли результат.","proofNeeded":"Изолированные данные проекта, определения показателей, разрешение на публикацию и отдельный пример для врача при его наличии.","measure":"Открытие релевантного кейса; переход после кейса к разбору; причины отказа в разговоре.","sourceIds":["C0","C6","C8"],"status":"recommendation","currentGap":"Кейсы требуют ясного разделения роли команды Bloom, выполненной работы, периода и источника показателей. Данные клинического кейса смешаны с другим проектом и требуют проверки до публикации."},{"id":"n4","order":4,"title":"Где заканчивается реклама и начинается работа клиники","summary":"Видимый путь обращения и пример отчёта.","from":["o5","o7"],"action":"add","personaIds":["A","B","D","E","C"],"painIds":["A1","A3","B3","C3","E1","E2"],"why":"Обещание доведения до оплаты не объясняет, какие действия выполняет Bloom и где нужен клиент.","change":"Для этапов обращение, ответ, запись, визит, оплата назвать ответственного и источник данных. Добавить демо недельного отчёта без выдуманных результатов. Отдельно от привлечения показывать повторную запись и возвращение клиентов, если Bloom действительно выполняет такую работу. Для врача связывать маркетинговый отчёт с записями в практику при наличии доступа к данным.","copyExample":"Если обращение не дошло до записи, разбираем скорость ответа и причину отказа. Переписку по умолчанию ведёт ваша команда; участие Bloom согласуем отдельно.","proofNeeded":"Матрица обязанностей, реальные статусы CRM и доступ к данным клиента.","measure":"Доля консультаций, где понятны зоны ответственности; затем фактические конверсии этапов с согласованными определениями.","sourceIds":["C0","C2","C4","C5"],"status":"recommendation","currentGap":"Заявлена связь рекламы с записью и выручкой, но не показаны определения этапов, источники данных и ответственные. Переписка по умолчанию остаётся у клиента, а эта граница не раскрыта прямо в пути обращения."},{"id":"n5","order":5,"title":"Состав работ и подключение к вашей команде","summary":"Что получит клиент при выбранной задаче.","from":["o5","o6"],"action":"rewrite","personaIds":["A","B","C","E"],"painIds":["A2","A3","B1","B2","B3","C1","C2","E2","E3"],"why":"Перечень каналов не заменяет конкретный результат услуги и правила совместной работы.","change":"По каждой подтверждённой услуге указать выдаваемый материал, границы, входные данные, сроки, ответственного и согласование с текущим подрядчиком. AI показывать как часть конкретной операции. Отдельно обозначить выбор приоритетной процедуры, подготовку сценариев для специалиста и реактивацию базы; показывать эти услуги только в подтверждённом объёме и пакете.","copyExample":"Если у вас уже есть маркетолог, договоримся, какую часть работы берёт Bloom, кто согласует материалы и как мы передаём результат.","proofNeeded":"Подтверждённый каталог услуг, примеры результата и согласованные правила доступов.","measure":"Количество уточнений об объёме; заявки на конкретную задачу; неподходящие запросы на отсутствующую услугу.","sourceIds":["C0","C1","C3","C4"],"status":"recommendation","currentGap":"Услуги перечислены широко, но результат, исключения, вводные и порядок подключения к команде клиента не собраны по каждой работе. Возможность отдельно купить большинство услуг пока не подтверждена."},{"id":"n6","order":6,"title":"Частная практика: сколько участия нужно от специалиста","summary":"Отдельная понятная подача контента и личной практики.","from":["o5","o7"],"action":"add","personaIds":["C","B"],"painIds":["C1","C2","B3"],"why":"У врача может не быть ресепшена или отдельной клиники; ему нужно оценить собственную нагрузку.","change":"Показать подготовку к съёмке, участие специалиста, согласование профессиональных формулировок и пример готового контента. Не придумывать длительность съёмки.","copyExample":"До съёмки согласуем темы. Вы проверяете профессиональную точность, а мы готовим материалы к публикации. Сколько времени нужно от вас, обсудим заранее.","proofNeeded":"Реальный регламент съёмок, редакционное согласование и разрешённые примеры.","measure":"Обращения специалистов; вопросы о затратах времени; завершение заявки без названия клиники.","sourceIds":["C0","C1","C5","C8"],"status":"recommendation","currentGap":"Start включает съёмки, но не объясняет, кто готовит темы и сценарии и какое участие требуется от специалиста. Не показан порядок согласования профессиональных формулировок перед публикацией."},{"id":"n7","order":7,"title":"Первые три месяца и люди, которые ведут проект","summary":"Совместить план с ответственными и результатами этапов.","from":["o7","o8"],"action":"merge","personaIds":["A","B","C","D"],"painIds":["A3","B2","B3","C1","D2"],"why":"Человек принимает трёхмесячное обязательство и должен знать, что получит в подготовительный месяц.","change":"Для каждого этапа назвать результат и участника команды. Отдельно обозначить, что входит в выбранный пакет, когда начнётся запуск и что зависит от клиента.","copyExample":"В первом месяце вы получите согласованный план и подготовленные материалы для запуска. Состав CRM и автоматизации фиксируем в вашем пакете.","proofNeeded":"Устранить противоречие CRM/Start; подтвердить сроки и загрузку команды; реальные фото и контакт ведущего.","measure":"Понимание первого месяца на разборе; своевременное согласование вводных; исполнение контрольных точек.","sourceIds":["C0","C2","C3"],"status":"recommendation","currentGap":"План по месяцам и состав команды существуют отдельно. Первый месяц обещает готовую CRM без различия пакетов, хотя в Start она не перечислена; результат этапа и ответственный требуют согласования."},{"id":"n8","order":8,"title":"Цена, обязательство и дополнительные расходы","summary":"Сравнение пакетов по глубине участия.","from":["o9","o11"],"action":"merge","personaIds":["A","B","C","D","E"],"painIds":["B1","B2","D1","D2"],"why":"Месячная цена скрывает размер трёхмесячного решения и не объясняет различия ответственности.","change":"Рядом с пакетами указать рекламу отдельно, договор, оплату внедрения/подписок и переписку. Ограничение пяти мест оставить только в Full Cycle и только при реальном действии.","copyExample":"Start — 5000 AED в месяц. Договор на три месяца: 15000 AED за работу команды, рекламный бюджет отдельно. Согласованные дополнительные работы перечислим до старта.","proofNeeded":"Актуальная матрица услуг и исключений, цены дополнений, условия прекращения и фактический лимит проектов.","measure":"Отказы из-за скрытых расходов; доля подходящих по бюджету обращений; переход от сравнения к разбору.","sourceIds":["C0","C1","C3"],"status":"recommendation","currentGap":"Цена, трёхмесячный срок и дополнительные расходы раскрыты в разных местах. Полная сумма работы команды и состав доплат не собраны рядом с каждым пакетом."},{"id":"n9","order":9,"title":"Доступы, данные и вопросы перед стартом","summary":"Показать конкретные условия вместо общих гарантий.","from":["o6","o10"],"action":"merge","personaIds":["A","B","C","D"],"painIds":["B3","C2","D3"],"why":"Кабинеты принадлежат клиенту — полезное условие. NDA сам по себе не раскрывает обработку данных и AI.","change":"Вынести рядом с условиями владение кабинетами, доступы и выход из сотрудничества. В FAQ оставить фактическую схему AI/данных и процесс медицинского согласования после подтверждения.","copyExample":"Рекламные кабинеты и CRM оформляются на клиента. До старта согласуем, кто имеет доступ к данным и как завершается работа команды.","proofNeeded":"Техническая схема, провайдеры и сервер, выдача/отзыв доступов, договорные условия и фактический процесс согласования рекламы.","measure":"Повторные вопросы об ownership и данных; обнаруженные несоответствия договора и страницы; завершение доступа при выходе.","sourceIds":["C0","C1","C4"],"status":"recommendation","currentGap":"Владение кабинетами заявлено, но доступы, передача материалов и выход из сотрудничества не раскрыты. Обещания об AI и защите данных не подкреплены фактической схемой обработки."},{"id":"n10","order":10,"title":"Что останется после бесплатного разбора","summary":"Подробный разбор после знакомства с доказательствами и ценой.","from":["o3"],"action":"move","personaIds":["A","B","C","D","E"],"painIds":["A1","A2","B1","D2","E1","E2"],"why":"Бесплатный разговор полезен, если понятны подготовка, содержание и следующий шаг.","change":"На первом экране оставить короткое приглашение. Здесь показать три предметных результата, что нужно прислать и как согласуется время. Обещать письменный итог только после подтверждения. В зависимости от запроса разбирать путь до записи, выбор направления, отдельную задачу или границы бюджета. Для beauty — запись и возвращение клиентов только после утверждения направления.","copyExample":"За 30 минут разберём вашу задачу и предложим 2–3 следующих шага. Пришлите сайт или профиль, если они есть. После заявки согласуем удобное время.","proofNeeded":"Подтверждённый формат итогов, реальные часы ответа и ответственный за встречу.","measure":"Подходящие заявки; назначенные и проведённые разборы; причина неявки.","sourceIds":["C0","C2","C3"],"status":"recommendation","currentGap":"Бесплатный разбор обещает найти узкое место и дать шаги, но не объясняет, какие вводные нужны и как согласуется встреча. Предмет разбора не адаптирован к разным задачам посетителя."},{"id":"n11","order":11,"title":"Форма для бизнеса и самостоятельного специалиста","summary":"Одна форма с понятным контактом и свободной задачей.","from":["o12"],"action":"rewrite","personaIds":["A","B","C","D","E"],"painIds":["B1","E3"],"why":"Обязательное название клиники не подходит части целевой аудитории. Вариант «Другое» без объяснения ограничивает одну услугу.","change":"Имя, контакт WhatsApp, задача свободным текстом. Бизнес/специализация необязательны. Подтверждение отправки должно содержать реальный следующий шаг.","copyExample":"Как вас зовут? Куда написать в WhatsApp? С чем нужна помощь? Бизнес или специализация — необязательно.","proofNeeded":"Контакт получателя, маршрут доставки, реальный срок ответа, согласованный текст обработки заявки.","measure":"Начало и завершение формы; ошибки полей; доставка ответственному; доля назначенных встреч и подходящих заявок.","sourceIds":["C0","C2","C8"],"status":"recommendation","currentGap":"Форма требует название клиники и предлагает преимущественно клинические варианты проблем. Свободная формулировка задачи и реальный срок следующего контакта не определены."}],"originalActions":[{"originalId":"o1","action":"rewrite","to":["n1"],"reason":"Расширить первый экран, сохранить короткий вход в бесплатный разбор."},{"originalId":"o2","action":"rewrite","to":["n2"],"reason":"Добавить разные задачи и убрать неподтверждённую арифметику потерь."},{"originalId":"o3","action":"move","to":["n1","n10"],"reason":"Короткое предложение оставить наверху, подробный результат разговора раскрыть после доказательств."},{"originalId":"o4","action":"move","to":["n3"],"reason":"Поднять доказательства и показывать релевантность, роль и период."},{"originalId":"o5","action":"rewrite","to":["n4","n5","n6"],"reason":"Разделить ответственность, конкретный состав и процесс для частной практики."},{"originalId":"o6","action":"merge","to":["n5","n9"],"reason":"Конкретную AI-операцию показать внутри услуги, условия данных — возле контроля и FAQ."},{"originalId":"o7","action":"merge","to":["n4","n7"],"reason":"Пример отчёта отделить от плана; план связать с ответственными и пакетами."},{"originalId":"o8","action":"merge","to":["n7"],"reason":"Представить команду через то, что она делает в проекте."},{"originalId":"o9","action":"rewrite","to":["n8"],"reason":"Показать общую сумму решения и дополнительные расходы."},{"originalId":"o10","action":"merge","to":["n8","n9"],"reason":"Коммерческие условия раскрыть у цены, остальные вопросы — в отдельном блоке."},{"originalId":"o11","action":"merge","to":["n8"],"reason":"Условие пяти мест относится только к Full Cycle."},{"originalId":"o12","action":"rewrite","to":["n11"],"reason":"Сделать форму подходящей для клиники, частной практики и конкретной задачи."}],"businessTypes":[{"id":"dental","title":"Стоматологическая клиника","status":"В брифе","personaIds":["A","B","D"]},{"id":"aesthetic","title":"Клиника эстетической медицины","status":"В брифе","personaIds":["A","B","D"]},{"id":"practice","title":"Частный специалист","status":"В брифе","personaIds":["B","C","D"]},{"id":"salon","title":"Салон красоты","status":"Предложение требует подтверждения","personaIds":["B","D","E"]},{"id":"spa","title":"Спа","status":"Предложение требует подтверждения","personaIds":["B","D","E"]}],"roleNotes":[{"role":"Собственник","question":"Что приносит работа и каков полный бюджет?"},{"role":"Управляющий","question":"Кто отвечает за обращения и работу администраторов?"},{"role":"Маркетолог","question":"Какие задачи возьмёт Bloom и как подключится к нашей команде?"},{"role":"Самостоятельный специалист","question":"Как вы продвигаете мою практику и сколько моего времени потребуется?"}],"sources":[{"id":"C0","title":"Исходная концепция: Bloom — лендинг v3 (RU), стр. 1–9","url":"","type":"brief","scope":"Предложение Bloom и исходная структура; пользовательский документ","checkedAt":"2026-12-15","finding":"Две прямые аудитории — клиники и частные специалисты. Отдельные услуги и предложение салонам требуют подтверждения."},{"id":"C1","title":"LUMA Digital Solutions: пакеты и FAQ","url":"https://lumadigitalsolutions.ae/","type":"competitor","scope":"EN, стоматологии ОАЭ, оффер поставщика","checkedAt":"2026-12-15","finding":"Раскрыты производство контента, отдельный рекламный бюджет, владение материалами и работа с существующим агентством. Это практика подачи, не доказательство частоты покупательских болей."},{"id":"C2","title":"Clinic Scalers: услуги, аудит и границы","url":"https://clinicscalers.com/","type":"competitor","scope":"EN, healthcare GCC и других рынков, оффер поставщика","checkedAt":"2026-12-15","finding":"Аудит перечисляет конкретные проверки. Производство контента исключено. Выручка отслеживается при передаче данных клиникой, записи отделены от кликов."},{"id":"C3","title":"MediGrow: пакеты для клиник","url":"https://medigrow.ae/services/clinics/","type":"competitor","scope":"EN, клиники ОАЭ, коммерческая страница","checkedAt":"2026-12-15","finding":"Отдельно представлены задачи узнаваемости и привлечения, отдельный сайт со стоимостью, объёмом и сроком, рекламный бюджет вынесен за плату команды. Часть портфолио относится к Франции."},{"id":"C4","title":"Kovganko Global: методология и AI","url":"https://kovgankoglobal.com/ru","type":"competitor","scope":"RU, РФ и ОАЭ, нишевое позиционирование агентства","checkedAt":"2026-12-15","finding":"Страница связывает рекламу, CRM и приём обращений. Лента AI помечена примером, бюджет и стратегию утверждает человек. Публичные результаты не проверены независимо."},{"id":"C5","title":"Lunasol: маркетинг стоматологий","url":"https://lunasol.ae/dental-marketing-agency-dubai","type":"competitor","scope":"EN, стоматологии Дубая, нишевая страница общего агентства","checkedAt":"2026-12-15","finding":"Разделены услуги, врачи и филиалы. FAQ объясняет добровольное участие врачей в видео, утверждённую клиникой информацию и раздельные показатели обращений и визитов."},{"id":"C6","title":"Adnika: German Medical Center","url":"https://adnika.com/case-studies/gmc/","type":"case","scope":"EN, именованный проект клиники Дубая; описание исполнителя","checkedAt":"2026-12-15","finding":"Кейс показывает конкретный объект: объединение сайтов, формы HubSpot, профили врачей, EN/AR. Описаны артефакты и интеграция вместо одной общей цифры роста."},{"id":"C7","title":"MWIG TECH: медицинский маркетинг","url":"https://mwigtech.ae/ru/otrasli/medicina/","type":"competitor","scope":"RU, медицина Дубая, страница общего агентства","checkedAt":"2026-12-15","finding":"Названы страницы процедур, врачей, филиалов и маршрут записи, а также критерии подходящего клиента. Утверждения о compliance и результате являются заявлениями агентства."},{"id":"C8","title":"MediGrow: продвижение врачей","url":"https://medigrow.ae/services/doctors/","type":"competitor","scope":"EN, частные врачи ОАЭ, отдельная коммерческая страница","checkedAt":"2026-12-15","finding":"Врачам дан самостоятельный маршрут: личный бренд, отдельный сайт, съёмка, WhatsApp и CRM. Это подтверждает наличие предложения, а не объём спроса."},{"id":"R1","title":"Dental Marketing Companies? — рассказ покупателя практики","url":"https://www.reddit.com/r/Dentists/comments/1xhf44o/dental_marketing_companies/","type":"public-buyer-discussion","scope":"Стоматология; автор самоидентифицируется как покупатель практики; страна не установлена. Публикация 2026.","checkedAt":"2026-12-15","finding":"Автор описывает смену подрядчика, привлекательный сайт и неудовлетворённость понятностью результата рекламы. Самоотчёт, без доступа к кабинетам; комментарии продавцов не считаются независимым подтверждением."},{"id":"R2","title":"Roya Dental Marketing Company — My Experience","url":"https://www.reddit.com/r/Dentists/comments/1uvprnt/roya_dental_marketing_companymy_experience_with/","type":"public-buyer-complaint","scope":"Владелец стоматологической практики, самоидентификация; география не установлена; июль 2026.","checkedAt":"2026-12-15","finding":"Автор сообщает о несоответствии таргетинга своей практике, проблемах коммуникации и конфликте вокруг домена после завершения работ. Это односторонние неподтверждённые заявления, свидетельствующие о тревогах покупателя."},{"id":"R3","title":"What has your experience with marketing agencies been?","url":"https://www.reddit.com/r/Dentists/comments/1u91fhu/what_has_your_experience_w_marketing_agencies/","type":"public-buyer-discussion","scope":"Владелец новой стоматологии, Charlotte, North Carolina, США; июнь 2026.","checkedAt":"2026-12-15","finding":"Автору не хватает времени на монтаж, публикации и рекламу; он уточняет, кто пишет сценарии, кто снимает, сколько стоит и что входит до созвона. Рекомендации агентств в комментариях не верифицированы."},{"id":"R4","title":"Private practices who use a marketing agency, how do you evaluate?","url":"https://www.reddit.com/r/Dentistry/comments/1su71gu/private_practices_who_use_a_marketing_agency_how/","type":"public-buyer-discussion","scope":"Представитель семейной частной стоматологии, Southern California, США; апрель 2026.","checkedAt":"2026-12-15","finding":"Практике нужны пациенты для найма другого врача и снижения нагрузки основателя. Автор спрашивает о различиях агентств, лидах и ROI; предложения кажутся однотипными. Самоотчёт, не замер эффективности."},{"id":"R5","title":"Should I hire a marketing agency for my med spa?","url":"https://www.reddit.com/r/MedSpa/comments/1tik9fb/should_i_hire_a_marketing_agency_for_my_med_spa/","type":"public-buyer-discussion","scope":"Потенциальный покупатель маркетинга medspa; география не установлена; май 2026.","checkedAt":"2026-12-15","finding":"Автор сравнивает агентство, внутреннюю работу и органическое развитие; спрашивает о рисках, релевантном опыте и результате. В обсуждении много продвижения продавцов, поэтому советы не считаются консенсусом покупателей."},{"id":"R6","title":"New med spa owner — need advice with the marketing","url":"https://www.reddit.com/r/MedSpa/comments/1r5gnn1/new_med_spa_owner_need_advice_with_the_marketing/","type":"public-buyer-discussion","scope":"Новый владелец небольшого medspa, Austin, США; публикация 2026, аккаунт автора удалён.","checkedAt":"2026-12-15","finding":"Автор описывает комиссионную модель оплаты маркетинга и опасается, что плата станет чрезмерной по мере роста. Договор и цифры не проверены; источник полезен для формулировки вопроса о полной стоимости, не для прайсинга."},{"id":"R7","title":"WGG Marketing Management — отзывы на Clutch","url":"https://clutch.co/profile/wgg-marketing-management","type":"review-platform-buyer-submissions","scope":"Dubai, UAE. Два разных отзыва: Suluu Style Ladies Salon, 15.09.2025; International Marketing Company, 10.12.2025.","checkedAt":"2026-12-15","finding":"Салон называет рейтинг, бюджет и ценность критериями выбора, отмечает реакцию команды. Маркетинговая компания отдельно описывает производство контента и стратегию. Пожелания улучшить креативность и стратегическое планирование относятся компании, не салону. Scope отзыва салона смешивает разные виды услуг и используется осторожно."},{"id":"R8","title":"Inter Smart — Ayurheritage Ayurveda Clinic на Clutch","url":"https://clutch.co/profile/inter-smart","type":"review-platform-buyer-submission","scope":"Управляющий директор Ayurheritage Ayurveda Clinic, UAE, онлайн-отзыв 08.07.2023.","checkedAt":"2026-12-15","finding":"Покупатель описывает брендинг, сайт и SMM; выбор по рекомендации, совпадению ценностей и контакту с командой. Отмечает сроки, идеи, лиды и позиции сайта. Количественная причинная оценка результата не опубликована; это поданный клиентом отзыв, не аудит."},{"id":"R9","title":"Доктор Маркетинг — отзывы клиентов на странице партнёра Calltouch","url":"https://www.calltouch.ru/partners/agency/doctormarketing/","type":"commercial-partner-selected-testimonials","scope":"Российские стоматологии и частные специалисты; несколько именных отзывов. Коммерчески заинтересованная публикация.","checkedAt":"2026-12-15","finding":"Маркетолог Евродента искал экспертизу в стоматологии; директор маркетинга Стоматологии на 22 этаже описывает аутсорсинг репутации рядом с внутренним отделом. Другие покупатели ценят прозрачность рекламы и отчётности; Mia Dent планирует отдельную работу с администраторами. Численные результаты и заявления об окупаемости не подтверждены независимо."},{"id":"R10","title":"Why people say they are interested in booking my services but never do","url":"https://www.reddit.com/r/smallbusiness/comments/11d3dim/why_people_say_there_interested_in_booking_my/","type":"public-business-operator-discussion","scope":"Самоидентифицированный эстетист и владелец малого бизнеса; география автора достоверно не установлена; более ранняя публикация, проверена сейчас.","checkedAt":"2026-12-15","finding":"Автор описывает интерес после нескольких способов продвижения без звонков и записей. Это операционная боль beauty-бизнеса, а не подтверждённый отзыв об агентстве. Географию комментаторов нельзя приписывать автору."},{"id":"R11","title":"Hair business software — комментарий владельца салона","url":"https://www.reddit.com/r/smallbusiness/comments/1nirswn/hair_business_software/","type":"public-operator-comment-with-promotional-interest","scope":"Самоидентифицированный владелец салона; география не установлена; обсуждение ПО, не выбора агентства.","checkedAt":"2026-12-15","finding":"Комментарий перечисляет повторную запись, загрузку кресел и возврат клиентов среди нужных показателей. Включает продвижение продукта: низкий вес доказательства, используется только для явной гипотезы о связке продвижения с операционными показателями."},{"id":"R12","title":"Marketing companies suggestions — new practice owner","url":"https://www.reddit.com/r/Dentists/comments/1x7nm5p/marketing_companies_suggestions_new_practice_owner/","type":"public-buyer-discussion","scope":"Автор планирует открытие стоматологии; география не установлена; октябрь 2026.","checkedAt":"2026-12-15","finding":"Автор спрашивает о выборе маркетинговой компании, стоимости и ошибках при интервью с подрядчиками. Советы о правах на активы в комментариях не подтверждены как голос покупателя и не используются как самостоятельное доказательство."}]};</script>
+  <script>document.addEventListener('DOMContentLoaded',()=>{
+/* Bloom research workbench. No network requests, tracking or dependencies. */
+(() => {
+  'use strict';
+  const raw = window.BLOOM_DATA;
+  const motionBehavior = () => window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches ? 'auto' : 'smooth';
+  const $ = (s, root = document) => root.querySelector(s);
+  const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+  const arr = v => Array.isArray(v) ? v : v ? [v] : [];
+  const prose = v => Array.isArray(v) ? v.join(' ') : String(v ?? '');
+  const text = v => esc(prose(v));
+  const labels = {
+    A:{label:'Выбирает агентство',mobile:'Агентство',sub:'Клиника и её команда',title:'Клиника выбирает агентство',business:'Стоматология или эстетическая клиника',role:'Собственник, управляющий или маркетолог'},
+    B:{label:'Ищет одну услугу',mobile:'Задача',sub:'Уже есть часть команды',title:'Нужна помощь с одной задачей',business:'Клиника, практика или другой бизнес',role:'Владелец или штатный маркетолог'},
+    C:{label:'Развивает практику',mobile:'Практика',sub:'Частный специалист',title:'Специалист продвигает свою практику',business:'Самостоятельный врач или специалист',role:'Сам специалист'},
+    D:{label:'Сравнивает условия',mobile:'Условия',sub:'Цена и риск обязательств',title:'Клиент сравнивает цену и условия',business:'Может относиться к любому из типов',role:'Тот, кто выбирает и оплачивает работу'},
+    E:{label:'Развивает салон',mobile:'Beauty',sub:'Салон красоты или спа',title:'Салон или спа хочет расти',business:'Салон красоты или спа',role:'Собственник или управляющий'}
+  };
+  const actionLabels={keep:'Оставляем',rewrite:'Переписываем',move:'Переносим',merge:'Объединяем',add:'Добавляем'};
+  const sourceLabels={brief:'Исходная концепция',buyer:'Голос покупателя',review:'Голос покупателя',discussion:'Обсуждение покупателей','buyer-discussion':'Обсуждение покупателей',competitor:'Оффер конкурента',case:'Кейс агентства','public-buyer-discussion':'Голос покупателя','public-buyer-complaint':'Жалоба покупателя','review-platform-buyer-submissions':'Отзывы покупателей','review-platform-buyer-submission':'Отзыв покупателя','commercial-partner-selected-testimonials':'Отобранные отзывы','public-business-operator-discussion':'Обсуждение бизнеса','public-operator-comment-with-promotional-interest':'Комментарий с интересом',inference:'Наш вывод',research:'Исследование',platform:'Данные платформы'};
+  const personas = arr(raw?.personas).map(p => ({...labels[p.id],...p,pains:arr(p.pains)}));
+  const original=arr(raw?.originalBlocks).slice().sort((a,b)=>a.order-b.order);
+  const proposed=arr(raw?.proposedBlocks).slice().sort((a,b)=>a.order-b.order);
+  const sourceMap=new Map(arr(raw?.sources).map(s=>[s.id,s]));
+  let state={client:'A',view:'profile',pain:'',block:'',filter:false,sourceFilter:'all'};
+  let dialogReturnFocus=null,toastTimer;
+  const content=$('#content'),dialog=$('#source-dialog');
+
+  function parseHash(){const p=new URLSearchParams(location.hash.slice(1));state.client=personas.some(x=>x.id===p.get('client'))?p.get('client'):'A';state.view=['profile','structure','sources'].includes(p.get('view'))?p.get('view'):'profile';const person=personas.find(x=>x.id===state.client);state.pain=person?.pains.some(x=>x.id===p.get('pain'))?p.get('pain'):person?.pains[0]?.id||'';state.block=proposed.some(x=>x.id===p.get('block'))?p.get('block'):proposed[0]?.id||'';state.filter=false;state.sourceFilter=p.get('type')||'all';}
+  function navigate(patch){const next={...state,...patch};if(patch.client&&patch.client!==state.client){next.pain=personas.find(x=>x.id===next.client)?.pains[0]?.id||'';}const params=new URLSearchParams({client:next.client,view:next.view});if(next.pain)params.set('pain',next.pain);if(next.block)params.set('block',next.block);if(next.view==='sources'&&next.sourceFilter!=='all')params.set('type',next.sourceFilter);const hash='#'+params.toString();if(location.hash===hash){state=next;render();}else location.hash=hash;}
+  function selectedPersona(){return personas.find(p=>p.id===state.client)||personas[0];}
+  function typeLabel(source){return sourceLabels[source?.type]||(/buyer|review|discussion/i.test(source?.type||'')?'Голос покупателя':'Внешний источник');}
+  function sourceButton(id){const s=sourceMap.get(id);if(!s)return '';const kind=/buyer|review|discussion|testimonial|operator/.test(s.type||'')?'buyer':s.type==='competitor'?'competitor':'';return `<button type="button" class="evidence-button ${kind}" data-source="${esc(id)}"><span class="source-dot" aria-hidden="true"></span>${esc(typeLabel(s))}<span>${esc(id)}</span></button>`;}
+  function sourceButtons(ids){return [...new Set(arr(ids))].map(sourceButton).join('');}
+  function condition(person){const notes=[];if(person.id==='B')notes.push('Отдельные услуги пока не подтверждены как самостоятельный продукт Bloom. Состав и условия отдельного заказа нужно согласовать.');if(person.id==='E')notes.push('В исходной концепции есть опыт в beauty. Готовность Bloom работать с салонами и спа ещё нужно подтвердить.');return notes.length?`<p class="conditional-note">${text(notes)}</p>`:'';}
+  function list(value){return `<ul>${arr(value).map(v=>`<li>${text(v)}</li>`).join('')}</ul>`;}
+  function connectedBlocks(pain){const explicit=[...arr(pain.blockIds),...arr(pain.blockId),...arr(pain.proposedBlockIds)];return explicit.length?proposed.filter(b=>explicit.includes(b.id)):proposed.filter(b=>arr(b.painIds).includes(pain.id));}
+  function missingForPain(pain){return pain.currentGap?prose(pain.currentGap):'';}
+  function intro(person){return `<div class="profile-top"><div class="section-kind"><span class="scenario-letter">${esc(person.id)}</span><span>Тип клиента</span></div><h1>${text(person.title)}</h1><p class="profile-intro">${text(person.who)}</p><div class="identity-line"><span><strong>Бизнес:</strong> ${text(person.business)}</span><span><strong>Кто выбирает:</strong> ${text(person.role)}</span></div>${condition(person)}</div>`;}
+  function renderProfile(){const p=selectedPersona(),pain=p.pains.find(x=>x.id===state.pain)||p.pains[0];if(!pain)return intro(p)+'<p>Для этого сценария ещё нет подтверждённых данных.</p>';const blocks=connectedBlocks(pain),gap=missingForPain(pain,blocks);const criteria=arr(p.decisionCriteria);return `${intro(p)}<div class="profile-context"><div><p class="context-title">Что запускает поиск</p><p class="context-copy">${text(p.trigger)}</p></div><div><p class="context-title">Что хочет получить</p><p class="context-copy">${text(p.goal)}</p></div></div>${criteria.length?`<div class="criteria"><p class="criteria-title">По чему будет выбирать</p><div class="criteria-list">${criteria.map(t=>`<span>${text(t)}</span>`).join('')}</div></div>`:''}<section aria-labelledby="pain-heading"><div class="section-title-row"><h2 id="pain-heading">Что мешает обратиться</h2><p>Выберите боль, чтобы увидеть ответ сайта</p></div><div class="pain-workbench"><div class="pain-list" role="tablist" aria-label="Боли клиента">${p.pains.map((x,i)=>`<button type="button" class="pain-button" role="tab" id="pain-${esc(x.id)}" aria-controls="pain-panel" aria-selected="${x.id===pain.id}" tabindex="${x.id===pain.id?'0':'-1'}" data-pain="${esc(x.id)}"><span class="pain-number">${String(i+1).padStart(2,'0')}</span><span class="pain-title">${text(x.label)}</span></button>`).join('')}</div><article class="pain-detail enter" id="pain-panel" role="tabpanel" aria-labelledby="pain-${esc(pain.id)}"><p class="detail-label">Что происходит у клиента</p><h3>${text(pain.label)}</h3><p class="explanation">${text(pain.detail)}</p>${pain.objection?`<div class="objection"><p class="detail-label">Как может звучать сомнение</p><p>${text(pain.objection)}</p></div>`:''}${gap?`<div class="answer-block"><h4>Чего не хватает в текущем лендинге</h4><p>${text(gap)}</p></div>`:''}<div class="answer-block"><h4>Как отвечаем на сайте</h4><p>${text(pain.siteAnswer)}</p></div>${pain.copyExample?`<div class="copy-sample"><p class="sample-label">Предложение текста для сайта</p><p>${text(pain.copyExample)}</p></div>`:''}${pain.proofNeeded?`<div class="proof-block"><p class="detail-label">Какой материал нужен</p>${Array.isArray(pain.proofNeeded)?list(pain.proofNeeded):`<p>${text(pain.proofNeeded)}</p>`}</div>`:''}${blocks.some(b=>b.measure)?`<div class="proof-block"><p class="detail-label">Как проверять улучшение</p><p>${text(blocks.map(b=>b.measure).filter(Boolean))}</p></div>`:''}<div class="evidence-row">${pain.support==='inference'?'<span class="evidence-button">Вывод по источникам</span>':''}${sourceButtons(pain.sourceIds)}</div>${blocks.length?blocks.map(b=>`<button type="button" class="link-button" data-go-block="${esc(b.id)}">Показать в структуре: ${text(b.shortTitle||b.title)} <span aria-hidden="true">↗</span></button>`).join(''):`<p class="research-limits">Для этой боли ещё не выбрано место в структуре. Не подменяем связь автоматической догадкой.</p>`}</article></div></section>${arr(p.limits).length?`<details class="research-limits"><summary>Что ещё нужно проверить у клиентов</summary>${list(p.limits)}</details>`:''}`;}
+  const blockAnswers={"n1":{"B1":"Сразу называем возможность точечной помощи, если отдельные услуги утверждены. Посетителю не нужно выбирать большой пакет, чтобы понять, подходит ли его задача.","C2":"В первом обещании называем частных специалистов: врачу не требуется узнавать себя в обращении только к клинике."},"n2":{"A2":"Даём выбрать задачу продвижения конкретного направления или врача вместо общего «нужен маркетинг».","B1":"Разделяем два входа: комплексное сопровождение и отдельная задача. Показываем только реально доступные варианты.","C2":"Добавляем задачу развития собственной практики с релевантными услугами, а не шаблонный маршрут клиники.","E3":"При подтверждённом beauty-направлении обозначаем салон/spa отдельным форматом работы."},"n3":{"A1":"В кейсе разделяем обращения, записи, визиты и оплаты, указываем период, расход и источник данных.","A2":"Подписываем направление и исходную задачу: посетитель видит опыт с похожей услугой, а не только общий рост.","C2":"Показываем специализацию врача и согласованный результат, чтобы оценить профессиональную точность подачи.","C3":"Связываем работу с целью практики и доступными данными о записях; просмотры не подменяют результат приёма.","E1":"В beauty-кейсе показываем путь от интереса до подтверждённой записи, если эти этапы измерены.","E2":"Разделяем новых и повторных клиентов и загрузку за сопоставимые периоды, когда есть такие данные.","E3":"Даём релевантный пример салона/spa с фактической ролью команды; опыт клиник не выдаём за опыт салонов."},"n4":{"A1":"Показываем маршрут «обращение → запись → визит → оплата» и образец отчёта с определениями показателей.","A3":"На каждом этапе подписываем ответственного: команда рекламы или администратор клиники.","B3":"Указываем точки передачи между агентством и штатной командой, необходимые данные и порядок обратной связи.","C3":"Адаптируем маршрут для самостоятельного специалиста: кто отвечает на обращение и подтверждает приём.","E1":"Показываем, на каком шаге теряется запись: предложение, ответ, выбор времени или подтверждение.","E2":"Отделяем первое привлечение от повторной записи; работу с возвратом обещаем только при наличии такой услуги."},"n5":{"A2":"Для каждой задачи перечисляем конкретные работы и результат, относящиеся к нужному направлению клиники.","A3":"Разделяем обязанности агентства, администратора и согласующего со стороны бизнеса.","B1":"Объясняем границы отдельного заказа: результат, срок, необходимые вводные и то, что остаётся у клиента.","B2":"Заменяем названия «SMM» и «стратегия» перечнем материалов, включений, исключений и критериями приёмки.","B3":"Описываем подключение к существующей команде: вводные, доступы, согласования и передача результата.","C1":"Указываем, кто готовит темы, сценарии, съёмку и монтаж, а какие действия требуются от врача.","C2":"Включаем проверку профессиональной точности и согласование с врачом перед публикацией.","E2":"Раздельно описываем привлечение и удержание, если оба направления действительно входят в услугу.","E3":"Для beauty называем доступные работы и ограничения именно этого формата, если направление принято."},"n6":{"C1":"Показываем реальный цикл «темы → сценарии → съёмка → согласование → публикация» и подтверждённый объём участия врача.","C2":"Поясняем, как интервью и проверка материалов сохраняют специализацию и профессиональный голос врача.","B3":"Фиксируем роли существующего SMM-специалиста, врача и агентства, чтобы согласования не дублировались."},"n7":{"A3":"Привязываем результат каждого этапа к ответственному и зависимости от работы клиники.","B2":"Показываем, что будет передано на каждом этапе и как клиент принимает выполненную работу.","B3":"Назначаем контакты и точки согласования между командой агентства и действующими специалистами клиента.","C1":"Заранее отмечаем, на каких этапах нужны время врача и профессиональное согласование.","D2":"Объясняем подготовительный месяц через проверяемые результаты этапа, затем запуск и контрольные точки."},"n8":{"B1":"Указываем, доступен ли отдельный заказ и как он отличается по составу и обязательствам от сопровождения.","B2":"Сравниваем пакеты по результатам и включённым работам, а не только по названиям тарифов.","D1":"Рядом с месячной ценой показываем сумму за три месяца, отдельный медиабюджет и категории дополнительных расходов.","D2":"Связываем обязательный срок с этапами работ; устраняем расхождение между общим планом внедрения CRM и составом Start."},"n9":{"B3":"Перечисляем необходимые доступы, владельцев аккаунтов и порядок совместной работы с текущими сотрудниками.","C2":"Объясняем порядок профессионального согласования контента и реальные границы автоматизации.","D3":"Показываем, кому принадлежат домен, кабинеты и материалы, как передаются работы и отзываются доступы при завершении договора."},"n10":{"A1":"Обещаем результат разбора: карту измеряемых этапов и найденное узкое место, без неподтверждённого прогноза выручки.","A2":"В повестке разбора фиксируем нужные направления, целевого пациента и ограничения предложения.","B1":"Даём возможность обсудить одну задачу и получить следующий шаг без обязательного выбора большого пакета.","D2":"Показываем пример итога разбора: 2–3 приоритетных шага и вводные, необходимые для оценки следующего этапа.","E1":"Для beauty разбираем путь от интереса до бронирования и подтверждения записи, если направление доступно.","E2":"Уточняем, решаем ли первичное привлечение или возврат клиентов, и какие данные нужны для каждого."},"n11":{"B1":"Добавляем свободное описание задачи: клиент может оставить запрос на одну услугу без выбора тарифа.","E3":"При подтверждённом направлении добавляем выбор формата бизнеса; обязательное «название клиники» заменяем подходящим полем."}};
+  function coveredPains(block){return personas.flatMap(person=>person.pains.filter(pain=>arr(block.painIds).includes(pain.id)).map(pain=>({person,pain})));}
+  function coverageTags(block){return [...new Set(coveredPains(block).map(x=>x.person.id))].map(id=>`<span class="coverage-tag"><b>${esc(id)}</b>${text(labels[id].label)}</span>`).join('');}
+  function blockDetail(block){if(!block)return '';return `<article class="comparison-detail enter"><p class="detail-label">Блок ${esc(block.order)} · ${text(actionLabels[block.action]||'Предлагаем')}</p><h2>${text(block.title)}</h2><p class="why">${text(block.why||block.summary)}</p><section class="block-coverage" aria-labelledby="coverage-heading"><h3 id="coverage-heading">Какие боли закрывает</h3>${coveredPains(block).map(({person,pain})=>`<div class="coverage-row"><button type="button" class="coverage-client" data-client="${esc(person.id)}" aria-label="Открыть клиента ${esc(person.id)}: ${esc(person.title)}"><span class="coverage-letter">${esc(person.id)}</span><span>${text(person.label)}</span></button><div><p class="coverage-pain"><span>${esc(pain.id)}</span> ${text(pain.label)}</p><p class="coverage-answer">${text(blockAnswers[block.id]?.[pain.id])}</p></div></div>`).join('')}</section><div class="detail-columns"><div><h4>Сейчас</h4><p>${text(block.currentGap)}</p></div><div><h4>Что меняем</h4><p>${text(block.change||block.summary)}</p></div><div><h4>Что подготовить</h4><p>${text(block.proofNeeded)}</p></div><div><h4>Как проверим пользу</h4><p>${text(block.measure)}</p></div></div>${block.copyExample?`<div class="copy-sample-structure"><h4>Пример текста</h4><p class="sample">${text(block.copyExample)}</p></div>`:''}<div class="evidence-row">${sourceButtons(block.sourceIds)}</div></article>`;}
+  function renderStructure(){const active=proposed.find(b=>b.id===state.block)||proposed[0];return `<div class="structure-intro"><h1>Структура сайта</h1></div>${blockDetail(active)}<div class="comparison-topline"><div class="legend"><span class="legend-mark"><i></i>Переписываем</span><span class="legend-mark moved"><i></i>Переносим</span><span class="legend-mark added"><i></i>Добавляем</span></div></div><div class="comparison-grid"><section aria-labelledby="original-heading"><div class="column-title"><h3 id="original-heading">Текущая структура</h3><span>${original.length} блоков</span></div><div class="block-list">${original.map(o=>`<button type="button" class="block-button ${arr(active.from).includes(o.id)?'is-related':''}" data-original="${esc(o.id)}" aria-label="Исходный блок ${esc(o.order)}: ${esc(o.title)}"><span class="block-order">${String(o.order).padStart(2,'0')}</span><span><span class="block-title">${text(o.title)}</span><span class="block-description">${text(o.summary)}</span></span><span class="block-arrow" aria-hidden="true">↗</span></button>`).join('')}</div></section><section aria-labelledby="proposed-heading"><div class="column-title"><h3 id="proposed-heading">Новая структура</h3><span>${proposed.length} блоков</span></div><div class="block-list">${proposed.map(b=>`<button type="button" class="block-button ${b.id===active.id?'is-selected':''}" data-block="${esc(b.id)}" aria-pressed="${b.id===active.id}"><span class="block-order">${String(b.order).padStart(2,'0')}</span><span><span class="block-title">${text(b.title)}</span><span class="block-description">${text(b.summary)}</span><span class="coverage-tags">${coverageTags(b)}</span><span class="action-tag">${text(actionLabels[b.action]||'Предлагаем')}</span></span><span class="block-arrow" aria-hidden="true">↗</span></button>`).join('')}</div></section></div>`;}
+  function renderSources(){const sources=[...sourceMap.values()];const filtered=state.sourceFilter==='all'?sources:sources.filter(s=>state.sourceFilter==='buyer'?/buyer|review|discussion|testimonial|operator/.test(s.type||''):state.sourceFilter==='competitor'?['competitor','case'].includes(s.type):s.type===state.sourceFilter);return `<div class="source-header"><h1>На чём основаны выводы</h1><p>Бриф показывает, что Bloom предлагает сейчас. Отзывы помогают понять сомнения покупателей. Сайты конкурентов показывают подачу услуг, но не доказывают спрос или эффективность. Наши решения для лендинга отмечены как предложения.</p></div><div class="source-filter" role="group" aria-label="Тип источника">${[['all','Все источники'],['brief','Концепция сайта'],['buyer','Отзывы и обсуждения'],['competitor','Конкуренты']].map(([id,t])=>`<button class="filter-button" type="button" data-source-filter="${id}" aria-pressed="${state.sourceFilter===id}">${t}</button>`).join('')}</div>${filtered.length?filtered.map(s=>`<article class="source-card"><div class="source-type">${text(typeLabel(s))}</div><div><p class="source-index">${text(s.id)}</p><h3>${text(s.title)}</h3><p>${text(s.finding||s.summary||s.excerpt)}</p><p class="source-scope">${text(s.scope||'Контекст указан в карточке источника')}</p></div><button type="button" class="source-open" data-source="${esc(s.id)}" aria-label="Открыть источник: ${esc(s.title)}">↗</button></article>`).join(''):'<p class="source-empty">В этом разделе пока нет источников такого типа.</p>'}`;}
+  function render(){const p=selectedPersona();document.title=state.view==='structure'?'Bloom — Структура сайта':state.view==='sources'?'Bloom — Источники':`Bloom — ${labels[p.id]?.label||'Клиенты'}`;document.querySelectorAll('[data-client]').forEach(b=>b.setAttribute('aria-current',String(b.dataset.client===state.client)));document.querySelectorAll('[data-view]').forEach(b=>{const active=b.dataset.view===state.view;b.setAttribute('aria-selected',String(active));b.tabIndex=active?0:-1;});content.setAttribute('aria-labelledby','tab-'+state.view);content.innerHTML=state.view==='profile'?renderProfile():state.view==='structure'?renderStructure():renderSources();}
+  function openSource(id){const s=sourceMap.get(id);if(!s)return;dialogReturnFocus=document.activeElement;$('#dialog-category').textContent=typeLabel(s);const safeUrl=/^https?:\/\//i.test(s.url||'')?s.url:null;$('#dialog-content').innerHTML=`<h2 class="source-dialog-title" id="dialog-title">${text(s.title)}</h2><p class="source-dialog-copy">${text(s.finding||s.summary||s.excerpt)}</p><dl class="source-details"><div><dt>Где применимо</dt><dd>${text(s.scope||'См. содержание и ограничения источника.')}</dd></div>${s.limitations?`<div><dt>Ограничение</dt><dd>${text(s.limitations)}</dd></div>`:''}</dl>${safeUrl?`<a class="source-link" href="${esc(safeUrl)}" target="_blank" rel="noopener noreferrer">Открыть оригинал <span aria-hidden="true">↗</span></a>`:s.type==='brief'?'<p class="research-limits">Исходная концепция лендинга. Номера страниц указаны в описании.</p>':'<p class="research-limits">Авторский вывод по приведённым источникам, не отдельное внешнее исследование.</p>'}`;dialog.showModal();}
+  function toast(message){$('#toast').textContent=message;$('#toast').classList.add('visible');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').classList.remove('visible'),2400);}
+  document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.client){navigate({client:b.dataset.client,view:'profile'});return;}if(b.dataset.view){navigate({view:b.dataset.view});return;}if(b.dataset.pain){navigate({pain:b.dataset.pain});return;}if(b.dataset.goBlock){navigate({view:'structure',block:b.dataset.goBlock,filter:false});requestAnimationFrame(()=>$('.comparison-detail')?.scrollIntoView({block:'start',behavior:motionBehavior()}));return;}if(b.dataset.block){navigate({block:b.dataset.block});$('.comparison-detail')?.scrollIntoView({block:'start',behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});return;}if(b.dataset.original){const matches=proposed.filter(x=>arr(x.from).includes(b.dataset.original));const target=matches[0];if(target){navigate({block:target.id});$('.comparison-detail')?.scrollIntoView({block:'start',behavior:motionBehavior()});}else toast('В предложенной структуре этот блок не сопоставлен.');return;}if(b.dataset.source){openSource(b.dataset.source);return;}if(b.dataset.sourceFilter){navigate({sourceFilter:b.dataset.sourceFilter});return;}if(b.dataset.action==='close-dialog'){dialog.close();return;}if(b.id==='copy-link'){try{await navigator.clipboard.writeText(location.href);toast('Ссылка на выбранный раздел скопирована');}catch{toast('Скопируйте адрес из строки браузера');}}});
+  document.addEventListener('keydown',e=>{const target=e.target;if(target.matches('[data-view]')&&['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){e.preventDefault();const tabs=[...document.querySelectorAll('[data-view]')];const i=tabs.indexOf(target);const next=e.key==='Home'?0:e.key==='End'?tabs.length-1:(i+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;tabs[next].focus();navigate({view:tabs[next].dataset.view});}if(target.matches('[data-pain]')&&['ArrowUp','ArrowDown','Home','End'].includes(e.key)){e.preventDefault();const pains=selectedPersona().pains;const i=pains.findIndex(p=>p.id===target.dataset.pain);const next=e.key==='Home'?0:e.key==='End'?pains.length-1:(i+(e.key==='ArrowDown'?1:-1)+pains.length)%pains.length;navigate({pain:pains[next].id});requestAnimationFrame(()=>document.querySelector(`[data-pain="${pains[next].id}"]`)?.focus({preventScroll:true}));}});
+  dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});dialog.addEventListener('close',()=>dialogReturnFocus?.focus({preventScroll:true}));
+  window.addEventListener('hashchange',()=>{parseHash();render();});
+  if(!raw||personas.length!==5){content.innerHTML='<h1>Не удалось загрузить исследование</h1><p class="profile-intro">Повторно откройте итоговый index.html. Исследование встроено в этот файл.</p>';return;}
+  $('#persona-nav').innerHTML=personas.map(p=>`<button type="button" class="persona-button" data-client="${esc(p.id)}" aria-current="false"><span class="letter">${esc(p.id)}</span><span class="label"><span class="desktop-label">${text(p.label)}</span><span class="mobile-label">${text(p.mobile)}</span><span class="sub">${text(p.sub)}</span></span></button>`).join('');
+  parseHash();render();
+  window.BloomResearch={navigate,getState:()=>({...state}),connectedBlocks:id=>{const p=personas.flatMap(x=>x.pains).find(x=>x.id===id);return p?connectedBlocks(p).map(x=>x.id):[];},counts:()=>({personas:personas.length,pains:personas.reduce((n,p)=>n+p.pains.length,0),original:original.length,proposed:proposed.length,sources:sourceMap.size})};
+})();
+
+});</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к исследованию</a>
+  <header class="topbar">
+    <a class="wordmark" href="#client=A&view=profile" aria-label="Bloom, начало исследования">bloom<span aria-hidden="true">✳</span></a>
+    <p class="topbar-description">Клиенты и будущий сайт</p>
+  </header>
+  <div class="workspace">
+    <aside class="sidebar" aria-label="Типы клиентов">
+      <div class="sidebar-heading"><span>Типы клиентов</span><span class="quiet-count">5</span></div>
+      <nav id="persona-nav" class="persona-nav" aria-label="Выбрать клиента"></nav>
+    </aside>
+    <main id="main" tabindex="-1">
+      <div class="viewbar">
+        <div class="tabs" role="tablist" aria-label="Раздел исследования">
+          <button id="tab-profile" type="button" role="tab" aria-controls="content" data-view="profile">Клиент и боли</button>
+          <button id="tab-structure" type="button" role="tab" aria-controls="content" data-view="structure">Структура сайта</button>
+          <button id="tab-sources" type="button" role="tab" aria-controls="content" data-view="sources">Источники</button>
+        </div>
+        <button class="icon-button" type="button" id="copy-link" aria-label="Скопировать ссылку на выбранный раздел" title="Скопировать ссылку"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 .1l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7-.1l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></button>
+      </div>
+      <div id="content" role="tabpanel" aria-labelledby="tab-profile"></div>
+
+    </main>
+  </div>
+  <dialog id="source-dialog" aria-labelledby="dialog-title"><div class="dialog-top"><span id="dialog-category"></span><button class="icon-button" type="button" data-action="close-dialog" aria-label="Закрыть окно">×</button></div><div id="dialog-content"></div></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <noscript><div class="noscript">Для выбора клиента и сравнения блоков включите JavaScript. Исследование не отправляет введённые данные на сервер.</div></noscript>
+</body>
+</html>
