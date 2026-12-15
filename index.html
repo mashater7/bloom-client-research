@@ -1285,7 +1285,7 @@ body{
   function typeLabel(source){return sourceLabels[source?.type]||(/buyer|review|discussion/i.test(source?.type||'')?'Голос покупателя':'Внешний источник');}
   function sourceButton(id){const s=sourceMap.get(id);if(!s)return '';const kind=/buyer|review|discussion|testimonial|operator/.test(s.type||'')?'buyer':s.type==='competitor'?'competitor':'';return `<button type="button" class="evidence-button ${kind}" data-source="${esc(id)}"><span class="source-dot" aria-hidden="true"></span>${esc(typeLabel(s))}<span>${esc(id)}</span></button>`;}
   function sourceButtons(ids){return [...new Set(arr(ids))].map(sourceButton).join('');}
-  function condition(person){const notes=[];if(person.id==='B')notes.push('Отдельные услуги пока не подтверждены как самостоятельный продукт Bloom. Состав и условия отдельного заказа нужно согласовать.');if(person.id==='E')notes.push('В исходной концепции есть опыт в beauty. Готовность Bloom работать с салонами и спа ещё нужно подтвердить.');return notes.length?`<p class="conditional-note">${text(notes)}</p>`:'';}
+  function condition(person){const notes=[];if(person.id==='B')notes.push('Отдельные услуги пока не подтверждены как самостоятельный продукт Bloom. Состав и условия отдельного заказа нужно согласовать.');return notes.length?`<p class="conditional-note">${text(notes)}</p>`:'';}
   function list(value){return `<ul>${arr(value).map(v=>`<li>${text(v)}</li>`).join('')}</ul>`;}
   function connectedBlocks(pain){const explicit=[...arr(pain.blockIds),...arr(pain.blockId),...arr(pain.proposedBlockIds)];return explicit.length?proposed.filter(b=>explicit.includes(b.id)):proposed.filter(b=>arr(b.painIds).includes(pain.id));}
   function missingForPain(pain){return pain.currentGap?prose(pain.currentGap):'';}
